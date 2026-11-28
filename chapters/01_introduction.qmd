@@ -2,6 +2,15 @@
 title: "Introduction"
 ---
 
+```{r setup, include = FALSE}
+library(openxlsx2)
+options(rmarkdown.html_vignette.check_title = FALSE)
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
 Unfortunately the entire business world is still built almost entirely on Microsoft Office tools and whenever data is involved, this means that it is largely built on the spreadsheet software Excel. R users that want to interact with this previously closed-source file format had to rely on various packages (the following is not necessarily a complete list of all packages). Packages that create workbook objects like `xlsx` [@xlsx] and `openxlsx` [@openxlsx] and packages for special tasks namely `readxl` [@readxl], `readxlsb` [@readxlsb][^01_introduction-1], `tidyxl` [@tidyxl], `writexl` [@writexl] and `WriteXLS` [@writexls], some are Windows exclusive interacting with Excel via a DCOM server `RDCOMClient` and `RExcel` [^01_introduction-2], some are not, `XLconnect`. [^01_introduction-3]
 
 [^01_introduction-1]: Since the original creation of this section `readxlsb` has been archived on CRAN. A release that includes a bug fix for overflowing values can be found at `https://github.com/JanMarvin/readxlsb` (but this is not actively developed or maintained).
@@ -48,8 +57,8 @@ install.packages('openxlsx2')
 
 We offer two distinct workflows for interacting with Excel files:
 
--   The first one is to simply work with R objects. It is possible to read (`read_xlsx()`) and write (`write_xlsx()`) data from and to files. We offer a number of options in the commands to support various features of the openxml format, including reading and writing named ranges and tables. Furthermore, there are several ways to read certain information of an openxml spreadsheet without having opened it in a spreadsheet software before, e.g. to get the contained sheet names or tables.
--   As a second variant `openxlsx2` offers the work with so called [`wbWorkbook`](https://janmarvin.github.io/openxlsx2/reference/wbWorkbook.html) objects. Here an openxml file is read into a corresponding `wbWorkbook` object (`wb_load()`) or a new one is created (`wb_workbook()`). Afterwards the object can be further modified using various functions. For example, worksheets can be added or removed, the layout of cells or entire worksheets can be changed, and cells can be modified (overwritten or rewritten). Afterwards the `wbWorkbook` objects can be written as openxml files and processed by suitable spreadsheet software.
+- The first one is to simply work with R objects. It is possible to read (`read_xlsx()`) and write (`write_xlsx()`) data from and to files. We offer a number of options in the commands to support various features of the openxml format, including reading and writing named ranges and tables. Furthermore, there are several ways to read certain information of an openxml spreadsheet without having opened it in a spreadsheet software before, e.g. to get the contained sheet names or tables.
+- As a second variant `openxlsx2` offers the work with so called [`wbWorkbook`](https://janmarvin.github.io/openxlsx2/reference/wbWorkbook.html) objects. Here an openxml file is read into a corresponding `wbWorkbook` object (`wb_load()`) or a new one is created (`wb_workbook()`). Afterwards the object can be further modified using various functions. For example, worksheets can be added or removed, the layout of cells or entire worksheets can be changed, and cells can be modified (overwritten or rewritten). Afterwards the `wbWorkbook` objects can be written as openxml files and processed by suitable spreadsheet software.
 
 ## Example
 
@@ -100,9 +109,21 @@ The `openxlsx2` package is licensed under the MIT license and is based on [`open
 
 The current state of `openxlsx2` is that it is reasonably fast. That is, it works well with reasonably large input data when reading or writing. It may not work well with data that tests the limits of the `openxml` specification. Things may slow down on the R side of things, and performance and usability will depend on the speed and size of the local operating system's CPU and memory.
 
-Note that there are at least two cases where `openxlsx2` constructs potentially large data frames (i) when loading, `openxlsx2` usually needs to read the entire input file into pugixml and convert it into long data frame(s), and `wb_to_df()` converts one long data frame into two data frames that construct the output object and (ii) when adding data to the workbook, `openxlsx2` reshapes the input data frame into a long data frame and stores it in the workbook, and writes the entire worksheet into a pugixml file that is written when it is complete. Applying cell styles, date conversions etc. will further slow down the process and finally the sheets will be zipped to provide the xlsx output.
+The internals of `openxlsx2` are built around a data frame that has all cell data as character in a long format (the xlsx format requires each value to be written as character). Not only the character, but also additional cell metadata such as the cell type, formulas, the cell style, etc. Basically all information that is required to replicate every OOXML spreadsheet file. Unfortunately, this comes with a price. Constructing this frame is costly for two reasons: (1) it takes time to convert numeric data to character and (2) it takes time to reshape a data frame in the wide format to a data frame in the long format. Since we need the additional cell metadata to correctly identify the cell type (do we have to handle a string, a logical, a numeric, a formula, or a date), we not only have the numeric data as long character, but also its metadata. Thus the memory required is each cell in the workbook times `10`.[^01_introduction-6] This already suppresses a few optional columns that might be required for more complex workbooks. Internally, a character needs more memory than a numeric or an integer. So even if a data frame fits into your computer's memory, writing it to the workbook might require a lot more memory.
 
-Therefore, if you are faced with an unreasonably large dataset, either give yourself enough time, use another package to write the xlsx output (`openxlsx2` was not written with the intention of working with maximum memory efficiency), and by all means use other ways to store data (binary file formats or a database). However, we are always happy to improve, so if you have found a way to improve what we are currently doing, please let us know and open an issue or a pull request.
+
+[^01_introduction-6]: The minimum dimensions required to represent a single cell:
+    ```{r}
+    wb <- openxlsx2::wb_workbook()$add_worksheet()$add_data(x = 1)
+    cc <- wb$worksheets[[1]]$sheet_data$cc
+    dim(cc)
+    ```
+
+Converting a workbook into a data frame with `wb_to_df()` requires additional memory when this internal data frame is shaped from the long form into a wide form and cell conversion is applied. Another memory peak occurs when the workbook is written into an output file. Using `wb_save()` constructs the XML output all xlsx files rely on in memory. You can avoid this memory peak when using the `flush` option, if you don't require the output to be checked by pugixml. Additional memory during the save process will be required by the zipping tool that zips the XML files together into the xlsx output. Depending on the zip tool and the selected compression level, CPU time and memory requirements differ.
+
+So why is `openxlsx2` built around this large data frame? Its predecessor `openxlsx` has different functions for data frame reading and writing directly from and to xlsx files, and similarly for reading and writing from and to its workbooks. While this allows tweaking functions for specific use cases—e.g. reading from xlsx to data frame could be faster because several things not needed for data frame imports could be skipped—it turned out to cause headaches when a function works in one way for xlsx files and in another way for workbooks. Also, we would never be faster than packages that are written for a specific task that only read or write xlsx files. Therefore, in `openxlsx2` we settled for a single point of truth. Since our workbooks are basically an xlsx file deconstructed into an R object, we can tweak it the way we do: apply cell styles, add or remove data, add grouping, add conditional formatting, and even add charts and drawings just like we would do in spreadsheet software. Basically, our biggest weakness, the large data frame, is the source of our greatest strength: the flexibility to do all the things we can do with spreadsheets. And memory requirements are far less of an issue for the small to medium sized workbooks `openxlsx2` is designed for.
+
+But obviously, not everyone has the same needs or the same requirements. Therefore, if you are faced with an unreasonably large dataset, either give yourself enough time, use another package to read or write the xlsx output (`openxlsx2` was not written with the intention of working with maximum memory efficiency), and by all means use other ways to store data (binary file formats or a database). However, we are always happy to improve and thankfully have improved a lot in the past, so if you have found a way to improve what we are currently doing, please let us know and open an issue or a pull request.
 
 ## Installation Requirements
 
@@ -112,11 +133,10 @@ In addition, the `zip` package is required to create xlsx output files if a syst
 
 ```{r}
 db <- tools::CRAN_package_db()
-deps <- tools::package_dependencies(package="openxlsx2", recursive=TRUE, db = db)$openxlsx2
+deps <- tools::package_dependencies(packages="openxlsx2", recursive=TRUE, db = db)$openxlsx2
 # ignore packages shipped by R
 setdiff(deps, c("grDevices", "utils", "methods", "tools", "stats"))
 ```
-
 
 ## Invitation to contribute
 
