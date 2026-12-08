@@ -127,7 +127,7 @@ But obviously, not everyone has the same needs or the same requirements. Therefo
 
 ## Installation Requirements
 
-We strive to limit our dependencies to the bare minimum required to run the package. Currently, these are `R6`, `Rcpp`, and `stringi`. All three are dependency-free themselves (apart from depending on R) and should be available on any recent R setup that includes `devtools`. (In fact, many popular packages with extensive dependency trees—such as the `tidyverse`, `roxygen2`, `quarto`, or `shiny`—already include at least two of these).
+We strive to limit our dependencies to the bare minimum required to run the package. Currently, these are `R6` and `Rcpp` (prior to 1.32 also `stringi`). Both are dependency-free themselves (apart from depending on R) and should be available on any recent R setup that includes `devtools`. (In fact, many popular packages with extensive dependency trees—such as the `tidyverse`, `roxygen2`, `quarto`, or `shiny`—already include at least one of them).
 
 In addition, the `zip` package is required to create xlsx output files if a system tool like `zip` or `bsdtar` (or `tar` on Windows) is unavailable. To build `openxlsx2` from source, a C++11 compatible compiler must be available. Other dependencies are optional and limited to specific features, or to our test suite, involving `ggplot2`, `mschart`, `openssl`, or `rvg`.
 
