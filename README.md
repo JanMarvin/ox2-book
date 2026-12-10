@@ -1,6 +1,6 @@
 # The `openxlsx2` book
 
-This is an approach to bundle and extend the [`openxlsx2`](https://github.com/JanMarvin/openxlsx2) vignettes and examples. This is work in progress. In the rare case of you having any issue, please head over to `openxlsx2` and file the issue there.
+This is an approach to bundle and extend the [`openxlsx2`](https://github.com/JanMarvin/openxlsx2) vignettes and examples. This is a work in progress. If you encounter any issues, please head over to `openxlsx2` and file an issue there.
 
 This book contains
 
@@ -9,11 +9,11 @@ This book contains
 -   Reading: how to read data frames from worksheets
 -   Of strings and numbers: working with various data types in the package
 -   Styling of worksheets: how to modify the look and feel of workbooks
--   Charts: how to add charts, covering various packages to add image files, svg files or native charts
+-   Charts: how to add charts, covering various packages to add image files, SVG files or native charts
 -   Spreadsheet formulas: covering various examples regarding formulas
--   Pivot tables: how to add modify and work with them
+-   Pivot tables: how to add, modify, and work with them
 -   Data validation: how to add this to the spreadsheet
--   Form control: basic example how to add bullet points and check boxes
+-   Form control: a basic example of how to add bullet points and check boxes
 -   Cloning and copying: how to copy cells or spreadsheets
 -   Working with comments, threads and shapes in general
 -   Upgrade from openxlsx: how to upgrade from the predecessor
