@@ -522,7 +522,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; 11 FALSE    3   NA  67.3     i 2023-12-25         &lt;NA&gt;       3     &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 12    NA    1   NA   123  &lt;NA&gt; 2023-07-31         &lt;NA&gt;     122     &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The output is created as a data frame and contains data types date, logical, numeric and character. The function to import the file to R, <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df()</a></code> provides similar options as the <code>openxlsx</code> functions <code>read.xlsx()</code> and <code>readWorkbook()</code> and a few new functions we will go through the options. As you might have noticed, we return the column of the xlsx file as the row name of the data frame returned. Per default the first sheet in the workbook is imported. If you want to switch this, either provide the <code>sheet</code> parameter with the correct index or provide the sheet name.</p>
+<p>The output is created as a data frame and contains data types date, logical, numeric and character. The function to import the file to R, <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df()</a></code> provides similar options as the <code>openxlsx</code> functions <code>read.xlsx()</code> and <code>readWorkbook()</code> and a few new functions we will go through the options. By default, the first row supplies column names, and the first column remains a data column (<code>row_names = FALSE</code>). The first sheet in the workbook is imported by default. If you want to switch this, either provide the <code>sheet</code> parameter with the correct index or provide the sheet name.</p>
 </section><section id="col_names---first-row-as-column-name" class="level3" data-number="3.1.2"><h3 data-number="3.1.2" class="anchored" data-anchor-id="col_names---first-row-as-column-name">
 <span class="header-section-number">3.1.2</span> <code>col_names</code> - first row as column name</h3>
 <p>In the previous example the first imported row was used as column name for the data frame. This is the default behavior, but not always wanted or expected. Therefore this behavior can be disabled by the user.</p>
@@ -602,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="cols---read-selected-columns" class="level3" data-number="3.1.6"><h3 data-number="3.1.6" class="anchored" data-anchor-id="cols---read-selected-columns">
 <span class="header-section-number">3.1.6</span> <code>cols</code> - read selected columns</h3>
-<p>If you do not want to read a specific cell, but a cell range you can use the column attribute. This attribute takes a numeric vector as argument</p>
+<p>To read selected columns, use <code>cols</code> with a numeric vector or spreadsheet column letters and ranges, as in the example below.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># read selected cols</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A:B"</span>, <span class="st">"G"</span><span class="op">)</span><span class="op">)</span></span>
@@ -620,7 +620,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="rows---read-selected-rows" class="level3" data-number="3.1.7"><h3 data-number="3.1.7" class="anchored" data-anchor-id="rows---read-selected-rows">
 <span class="header-section-number">3.1.7</span> <code>rows</code> - read selected rows</h3>
-<p>The same goes with rows. You can select them using numeric vectors</p>
+<p>You can select rows using numeric vectors. Negative row or column indices exclude the corresponding rows or columns.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># read selected rows</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, rows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
@@ -630,9 +630,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="convert---convert-input-to-guessed-type" class="level3" data-number="3.1.8"><h3 data-number="3.1.8" class="anchored" data-anchor-id="convert---convert-input-to-guessed-type">
 <span class="header-section-number">3.1.8</span> <code>convert</code> - convert input to guessed type</h3>
-<p>In xml exists no difference between value types. All values are per default characters. To provide these as numerics, logicals or dates, <code>openxlsx2</code> and every other software dealing with xlsx files has to make assumptions about the cell type. This is especially tricky due to the notion of worksheets. Unlike in a data frame, a worksheet can have a wild mix of all types of data. Even though the conversion process from character to date or numeric is rather solid, sometimes the user might want to see the data without any conversion applied. This might be useful in cases where something unexpected happened or the import created warnings. In such a case you can look at the raw input data. If you want to disable date detection as well, please see the entry above.</p>
+<p>Spreadsheet XML stores cell values together with type and formatting information. <code>openxlsx2</code> uses this information to infer appropriate R column types, such as numeric, logical or date. This is especially tricky due to the notion of worksheets. Unlike in a data frame, a worksheet can have a wild mix of all types of data. Even though the conversion process from character to date or numeric is rather solid, sometimes the user might want to see the data without any conversion applied. This might be useful in cases where something unexpected happened or the import created warnings. In such a case you can look at the raw input data. If you want to disable date detection as well, please see the entry above.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># convert characters to numerics and date (logical too?)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># disable automatic column type conversion</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, convert <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     Var1 Var2 &lt;NA&gt;  Var3  Var4       Var5         Var6    Var7     Var8</span></span>
 <span><span class="co">#&gt; 3   TRUE    1 &lt;NA&gt;     1     a 2023-05-29 3209324 This #DIV/0! 01:27:15</span></span>
@@ -648,7 +648,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="skip_empty_rows---remove-empty-rows" class="level3" data-number="3.1.9"><h3 data-number="3.1.9" class="anchored" data-anchor-id="skip_empty_rows---remove-empty-rows">
 <span class="header-section-number">3.1.9</span> <code>skip_empty_rows</code> - remove empty rows</h3>
-<p>Even though <code>openxlsx2</code> imports everything as requested, sometimes it might be helpful to remove empty lines from the data. These might be either left empty intentionally or empty because they contain a cell format, but the cell value was removed. This was added mostly for backward compatibility, but the default has been changed to <code>FALSE</code>. The behavior has changed a bit as well. Previously empty cells were removed prior to the conversion to R data frames, now they are removed after the conversion and are removed only if they are completely empty</p>
+<p>Set <code>skip_empty_rows = TRUE</code> to remove rows containing only missing values. This can be useful for intentionally blank rows or rows with formatting but no data. The default is <code>FALSE</code>, which retains these rows within the selected range.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># erase empty rows from dataset</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, sheet <span class="op">=</span> <span class="fl">1</span>, skip_empty_rows <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -662,7 +662,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="skip_empty_cols---remove-empty-columns" class="level3" data-number="3.1.10"><h3 data-number="3.1.10" class="anchored" data-anchor-id="skip_empty_cols---remove-empty-columns">
 <span class="header-section-number">3.1.10</span> <code>skip_empty_cols</code> - remove empty columns</h3>
-<p>The same for columns</p>
+<p>Set <code>skip_empty_cols = TRUE</code> to remove columns containing only missing values. The default is <code>FALSE</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># erase empty columns from dataset</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, skip_empty_cols <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -680,9 +680,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="row_names---keep-rownames-from-input" class="level3" data-number="3.1.11"><h3 data-number="3.1.11" class="anchored" data-anchor-id="row_names---keep-rownames-from-input">
 <span class="header-section-number">3.1.11</span> <code>row_names</code> - keep rownames from input</h3>
-<p>Sometimes the data source might provide rownames as well. In such a case you can tell <code>openxlsx2</code> to treat the first column as rowname</p>
+<p>If the data source includes row names, set <code>row_names = TRUE</code> to use the first column of the selected range as row names.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># convert first row to rownames</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use the first column as row names</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, sheet <span class="op">=</span> <span class="fl">2</span>, dims <span class="op">=</span> <span class="st">"C6:G9"</span>, row_names <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                mpg cyl disp  hp</span></span>
 <span><span class="co">#&gt; Mazda RX4     21.0   6  160 110</span></span>
@@ -691,7 +691,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="types---convert-column-to-specific-type" class="level3" data-number="3.1.12"><h3 data-number="3.1.12" class="anchored" data-anchor-id="types---convert-column-to-specific-type">
 <span class="header-section-number">3.1.12</span> <code>types</code> - convert column to specific type</h3>
-<p>If the user wants to explicitly convert a column into a specific type, it is possible to pass the type via the <code>types</code> argument. This parameter takes a named numeric of any or all variables in the data frame. the output type can be specified via numeric values, <code>0</code> is character, <code>1</code> is numeric, <code>2</code> is date, <code>3</code> is datetime (POSIXct), and <code>4</code> is logical. Similar users can specify the type as character string, e.g.&nbsp;<code>"numeric"</code>, <code>"Date"</code>, <code>"POSIXct"</code>.</p>
+<p>If the user wants to explicitly convert a column into a specific type, it is possible to pass the type via the <code>types</code> argument. Supply a named numeric or character vector to specify the type for one or more columns. Supported numeric codes and corresponding character names are <code>0</code> (<code>character</code>), <code>1</code> (<code>numeric</code>), <code>2</code> (<code>Date</code>), <code>3</code> (<code>POSIXct</code>), <code>4</code> (<code>logical</code>), <code>5</code> (<code>hms</code>) and <code>6</code> (<code>formula</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># define type of the data.frame</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span>, types <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Var1"</span> <span class="op">=</span> <span class="fl">0</span>, <span class="st">"Var3"</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -725,7 +725,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="na---define-missing-values" class="level3" data-number="3.1.14"><h3 data-number="3.1.14" class="anchored" data-anchor-id="na---define-missing-values">
 <span class="header-section-number">3.1.14</span> <code>na</code> - define missing values</h3>
-<p>There is the “#N/A” string, but often the user will be faced with custom missing values and other values we are not interested. Such strings can be passed as character vector via <code>na</code></p>
+<p>By default, <code>"#N/A"</code> is treated as missing. You can specify other missing-value markers using a character vector or a named list, for example <code>na = list(strings = "", numbers = -99)</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># na strings</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">xl</span>, na <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
@@ -971,7 +971,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="co"># Fill NA values for non-group entries</span></span>
 <span>  <span class="va">df</span><span class="op">$</span><span class="va">Supergroup</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Value</span> <span class="op">==</span> <span class="fl">0</span>, <span class="va">df</span><span class="op">$</span><span class="va">Supergroup</span>, <span class="cn">NA</span><span class="op">)</span></span>
 <span>  <span class="va">df</span><span class="op">$</span><span class="va">Group</span>      <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Value</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">df</span><span class="op">$</span><span class="va">Group</span>, <span class="cn">NA</span><span class="op">)</span></span>
-<span>  <span class="va">df</span><span class="op">$</span><span class="va">Subroup</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Value</span> <span class="op">==</span> <span class="fl">2</span>, <span class="va">df</span><span class="op">$</span><span class="va">Group</span>, <span class="cn">NA</span><span class="op">)</span></span>
+<span>  <span class="va">df</span><span class="op">$</span><span class="va">Subgroup</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">df</span><span class="op">$</span><span class="va">Value</span> <span class="op">==</span> <span class="fl">2</span>, <span class="va">df</span><span class="op">$</span><span class="va">Subgroup</span>, <span class="cn">NA</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="co">#nolint start</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span></span>
