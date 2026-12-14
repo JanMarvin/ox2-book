@@ -307,7 +307,7 @@ wb$add_pivot_table(
 
 ## Adding slicers to pivot tables
 
-Since `openxlsx2` release 1.1 it is possible to add slicers to pivot tables created with `wb_add_pivot_tables()`. For this to work you have to provide a name for a pivot table name you are going to add and make sure that the slicer variable is actually 'activated' in the pivot table. Adding slicers to loaded pivot tables is not possible and the creation of slicers needs to go hand in hand with a pivot table.
+Since `openxlsx2` release 1.1 it is possible to add slicers to pivot tables created with `wb_add_pivot_table()`. For this to work you have to provide a name for a pivot table name you are going to add and make sure that the slicer variable is actually 'activated' in the pivot table. Adding slicers to loaded pivot tables is not possible and the creation of slicers needs to go hand in hand with a pivot table.
 
 It is possible to apply slicer styles with `params = list(style = "SlicerStyleLight2")`
 
