@@ -58,7 +58,7 @@ install.packages('openxlsx2')
 We offer two distinct workflows for interacting with Excel files:
 
 - The first one is to simply work with R objects. It is possible to read (`read_xlsx()`) and write (`write_xlsx()`) data from and to files. We offer a number of options in the commands to support various features of the openxml format, including reading and writing named ranges and tables. Furthermore, there are several ways to read certain information of an openxml spreadsheet without having opened it in spreadsheet software first, e.g., to obtain the sheet names or tables.
-- The second workflow in `openxlsx2` uses so-called [`wbWorkbook`](https://janmarvin.github.io/openxlsx2/reference/wbWorkbook.html) objects. Here an openxml file is read into a corresponding `wbWorkbook` object (`wb_load()`) or a new one is created (`wb_workbook()`). Afterward, the object can be further modified using various functions. For example, worksheets can be added or removed, the layout of cells or entire worksheets can be changed, and cells can be modified (overwritten or rewritten). Afterward, the `wbWorkbook` objects can be written as openxml files and processed by suitable spreadsheet software.
+- The second workflow in `openxlsx2` uses [`wbWorkbook`](https://janmarvin.github.io/openxlsx2/reference/wbWorkbook.html) objects. You load an existing Open XML file with `wb_load()`, or create a new one with `wb_workbook()`. You can then add or remove worksheets, change cell or worksheet layouts, or update cell contents. Finally, you save the modified workbook as an Open XML file for use in compatible spreadsheet software.
 
 ## Example
 
