@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-Welcome to the basic manual for `openxlsx2`. In this manual, you will learn how to use `openxlsx2` to import data from xlsx files to R as well as how to export data from R to xlsx, and how to import and modify these Open XML workbooks in R. This package is based on the work of many contributors to `openxlsx`. It was mostly rewritten using `pugixml` and `R6`, making use of modern technology, providing a fresh and easy-to-use R package.
+Welcome to the basic manual for `openxlsx2`. In this manual, you will learn how to use `openxlsx2` to import data from xlsx files to R as well as how to export data from R to xlsx, and how to import and modify these openxml workbooks in R. This package is based on the work of many contributors to `openxlsx`. It was mostly rewritten using `pugixml` and `R6`, making use of modern technology, providing a fresh and easy-to-use R package.
 
 Over the years, many people have worked on the tricky task of handling xls and xlsx files. These include the contributors to `openxlsx`, as well as those working on countless other R packages, third-party libraries, and spreadsheet applications capable of handling such files. Please feel free to use and test your files with other software and let us know about your experience. Open an issue on GitHub or email us.
 
