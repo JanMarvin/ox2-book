@@ -485,7 +485,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header><section id="adding-comments" class="level2" data-number="13.1"><h2 data-number="13.1" class="anchored" data-anchor-id="adding-comments">
 <span class="header-section-number">13.1</span> Adding Comments</h2>
-<p>Comments in Excel are useful for annotating cells with additional information. Using <code>openxlsx2</code>, we can create comments and we can even create, reply to, and close threads programmatically. Threads are a feature introduced in MS365 and replace the “comment”, while legacy comments are now called “note”. We use comment and thread (their names in the XML code), but each their own.</p>
+<p>Comments in Excel are useful for annotating cells with additional information. Using <code>openxlsx2</code>, we can create comments and we can even create, reply to, and close threads programmatically. Threads are a feature introduced in MS365 and replace the “comment”, while legacy comments are now called “notes”. We use comment and thread (their names in the XML code), but to each their own.</p>
 <section id="creating-a-comment" class="level3" data-number="13.1.1"><h3 data-number="13.1.1" class="anchored" data-anchor-id="creating-a-comment">
 <span class="header-section-number">13.1.1</span> Creating a Comment</h3>
 <div class="cell">
@@ -500,7 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  comment <span class="op">=</span> <span class="st">"This is a sample comment."</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>It is possible to style the comment, the manual page provides a few examples of this. <code>openxlsx2</code> provides additional niche features such as background images for comments.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For this we are going to remove this previous comment.</p>
+<p>It is possible to style the comment; the manual page provides a few examples. <code>openxlsx2</code> provides additional niche features such as background images for comments.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For this, we are going to remove the previous comment.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># eh what was it again?</span></span>
 <span><span class="va">wb</span><span class="op">$</span><span class="fu">get_comment</span><span class="op">(</span>dims <span class="op">=</span> <span class="st">"B2"</span><span class="op">)</span></span>
@@ -542,11 +542,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section></section><section id="working-with-threads" class="level2" data-number="13.2"><h2 data-number="13.2" class="anchored" data-anchor-id="working-with-threads">
 <span class="header-section-number">13.2</span> Working with Threads</h2>
-<p>In its foundation a comment is just some text in a quadratic shape. Usually it contains some author information, but this is entirely optional, it could also be just some fictional text or the authors name can be removed entirely. It is also quite complex to reply to a comment. For this, threads were invented. A thread is something similar to a chat or mail chain. It is created chronologically and it has a person attached to it. It is possible to answer to a thread and to close it. As in, the question was solved, but it is left for everyone to see.</p>
-<p>In spreadsheet software that does not support threads, a comment is shown with the information content of the thread and a hint that the comment should not be altered.</p>
+<p>At its simplest, a comment is just some text in a rectangular shape. Usually, it contains some author information, but this is entirely optional: it could contain fictional text, or the author’s name could be removed entirely. It is also quite complex to reply to a comment. For this, threads were invented. A thread is something similar to a chat or email thread. It is organized chronologically and has a person attached to it. It is possible to reply to a thread and to close it. For example, a resolved question can be left for everyone to see.</p>
+<p>In spreadsheet software that does not support threads, a comment is shown containing the thread’s content and a hint that the comment should not be altered.</p>
 <section id="persons-create-one-or-become-one" class="level3" data-number="13.2.1"><h3 data-number="13.2.1" class="anchored" data-anchor-id="persons-create-one-or-become-one">
 <span class="header-section-number">13.2.1</span> Persons, create one or become one</h3>
-<p>To create a comment, you need to be a person assigned with the worksheet. Persons could be corporate accounts with specific Ids (you need to import a worksheet with such an id). Afterwards you can get the persons attached to the worksheet with <code><a href="https://janmarvin.github.io/openxlsx2/reference/person-wb.html">wb_get_person()</a></code>. While there is an id attached to the person, it is not different compared to an email username. It can be spoofed, and basically, if you select your id from the list of available names, please consider if your company finds it as hilarious as you do, if you decide to create, open or answer threads as someone else.</p>
+<p>To create a comment, you need to be a person associated with the worksheet. Persons could be corporate accounts with specific IDs (you need to import a worksheet with such an ID). Afterward, you can get the persons attached to the worksheet with <code><a href="https://janmarvin.github.io/openxlsx2/reference/person-wb.html">wb_get_person()</a></code>. While there is an ID attached to the person, it is similar to an email username. It can be spoofed, and basically, if you select your ID from the list of available names, please consider if your company finds it as hilarious as you do, if you decide to create, open or answer threads as someone else.</p>
 <p>For now, we will create two persons.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span></span>
@@ -554,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="va">wb</span><span class="op">$</span><span class="fu">add_person</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"somebody"</span><span class="op">)</span></span>
 <span><span class="va">wb</span><span class="op">$</span><span class="fu">add_person</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"you"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now we want to create a thread as <code>"you"</code>. The id <code>pid</code> itself is rather uninteresting, it is a guid, similar to many others used in <code>openxlsx2</code>.</p>
+<p>Now we want to create a thread as <code>"you"</code>. The ID <code>pid</code> itself is rather uninteresting: it is a GUID, similar to many others used in <code>openxlsx2</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pid</span> <span class="op">&lt;-</span> <span class="va">wb</span><span class="op">$</span><span class="fu">get_person</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"you"</span><span class="op">)</span><span class="op">$</span><span class="va">id</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -585,7 +585,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Besides comments and notes, <code>openxlsx2</code> allows for the addition of shapes, such as rectangles, circles, and other graphical elements, to a worksheet.</p>
 <section id="adding-a-rectangle-shape" class="level3" data-number="13.3.1"><h3 data-number="13.3.1" class="anchored" data-anchor-id="adding-a-rectangle-shape">
 <span class="header-section-number">13.3.1</span> Adding a Rectangle Shape</h3>
-<p>If you are wondering why the section about comment and threads is in the same section as shapes, after all comments are something like a rectangular shape with a text.</p>
+<p>Comments and threads are discussed alongside shapes because a comment is essentially a rectangular shape containing text.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/create_shape.html">create_shape</a></span><span class="op">(</span></span>
 <span>  shape <span class="op">=</span> <span class="st">"rect"</span>, text_align <span class="op">=</span> <span class="st">"center"</span>,</span>
@@ -607,7 +607,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>As seen it is possible to assign <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code> strings to shape objects. And given some trial and error it is even possible to create complex images with <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_shape.html">create_shape()</a></code> objects.</p>
+<p>As shown, it is possible to assign <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code> strings to shape objects. And with some trial and error, it is even possible to create complex images with <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_shape.html">create_shape()</a></code> objects.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## heart</span></span>
 <span><span class="va">txt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt</a></span><span class="op">(</span><span class="st">"openxlsx2 is the \n"</span>, bold <span class="op">=</span> <span class="cn">TRUE</span>, size <span class="op">=</span> <span class="fl">15</span><span class="op">)</span> <span class="op">+</span></span>
@@ -647,7 +647,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </section></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
 <ol>
-<li id="fn1"><p>Since there is no dialog option for this on MS365 for Mac, I was not even sure what the user requesting this feature, was even talking about.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Since there is no dialog option for this on MS365 for Mac, I was not even sure what the user requesting this feature was talking about.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

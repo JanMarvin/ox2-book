@@ -475,17 +475,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 </header><p>This chapter delves into the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_form_control.html">wb_add_form_control()</a></code> function, a versatile tool for embedding interactive elements directly into your workbook. It will show how to seamlessly integrate various form controls, including checkboxes<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, radio buttons, and dropdowns, to enhance user interaction and data input within your spreadsheets.</p>
-<p>There are a few function’s parameter, available, to set or retrieve the form control value. This allows the creation of dynamic and user-friendly workbooks that go beyond static data display, enabling more engaging and efficient data management.</p>
+<p>Several function parameters are available to set or retrieve the form control value. This allows the creation of dynamic and user-friendly workbooks that go beyond static data display, enabling more engaging and efficient data management.</p>
 <section id="what-are-form-controls" class="level2" data-number="11.1"><h2 data-number="11.1" class="anchored" data-anchor-id="what-are-form-controls">
 <span class="header-section-number">11.1</span> What Are Form Controls?</h2>
-<p>Form controls in a spreadsheet environment are interactive graphical objects that allow users to input data, make selections, or trigger actions within a worksheet. Unlike directly typing into cells, form controls provide a more structured and often more intuitive way for users to interact with a workbook. They are commonly used to create interactive dashboards, data entry forms, and simple applications within spreadsheet software.</p>
+<p>Form controls in a spreadsheet environment are interactive graphical objects that allow users to input data, make selections, or trigger actions within a worksheet. Compared with typing directly into cells, form controls provide a more structured and often more intuitive way for users to interact with a workbook. They are commonly used to create interactive dashboards, data entry forms, and simple applications within spreadsheet software.</p>
 <p>Common types of form controls include:</p>
 <ul>
-<li>Checkboxes: Used for binary choices (e.g., “Yes/No,” “True/False,” or to select multiple options from a list).</li>
+<li>Checkboxes: Used for binary choices (e.g., “Yes/No” or “True/False”) or to select multiple options from a list.</li>
 <li>Radio Buttons (Option Buttons): Used when the user must select only one option from a mutually exclusive set of choices.</li>
 <li>Dropdown Lists (Combo Boxes): Allow users to select an item from a predefined list, saving space on the worksheet and ensuring data consistency.</li>
 </ul>
-<p>There are other form controls that are not yet implemented in <code>openxlsx2</code>, mostly due to the lack of interest. The entire <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_form_control.html">wb_add_form_control()</a></code> function dates back to a user request.</p>
+<p>There are other form controls that are not yet implemented in <code>openxlsx2</code>, mostly due to a lack of interest. The entire <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_form_control.html">wb_add_form_control()</a></code> function dates back to a user request.</p>
 </section><section id="pros-and-cons-of-using-form-controls" class="level2" data-number="11.2"><h2 data-number="11.2" class="anchored" data-anchor-id="pros-and-cons-of-using-form-controls">
 <span class="header-section-number">11.2</span> Pros and Cons of Using Form Controls</h2>
 <section id="pros" class="level3" data-number="11.2.1"><h3 data-number="11.2.1" class="anchored" data-anchor-id="pros">
@@ -569,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
 <ol>
 <li id="fn1">
-<p>In 2024 a new checkbox was added in Excel. This makes use of the feature property bag and works slightly different compared to the form control checkbox. Basically it is a logical value (0 or 1) that takes an overlay to display a checked or unchecked box. They have the benefit that they are rather lightweight and stick to the cell like any other embedded cell content, whereas the form control elements float over the spreadsheet. There is no API for this yet, but you can use the new checkboxes like this:</p>
+<p>In 2024, a new checkbox was added in Excel. This makes use of the feature property bag and works slightly differently from the form control checkbox. Basically, it is a logical value (0 or 1) that takes an overlay to display a checked or unchecked box. These checkboxes are rather lightweight and stick to the cell like any other embedded cell content, whereas the form control elements float over the spreadsheet. There is no API for this yet, but you can use the new checkboxes like this:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/openxlsx2/">openxlsx2</a></span><span class="op">)</span></span>
 <span></span>

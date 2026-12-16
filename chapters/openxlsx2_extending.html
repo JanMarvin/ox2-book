@@ -464,11 +464,11 @@ div.csl-indent {
   <ul>
 <li><a href="#msoc---encrypting-decrypting-workbooks" id="toc-msoc---encrypting-decrypting-workbooks" class="nav-link active" data-scroll-target="#msoc---encrypting-decrypting-workbooks"><span class="header-section-number">15.1</span> <code>msoc</code> - Encrypting / Decrypting workbooks</a></li>
   <li><a href="#flexlsx---exporting-flextable-to-workbooks" id="toc-flexlsx---exporting-flextable-to-workbooks" class="nav-link" data-scroll-target="#flexlsx---exporting-flextable-to-workbooks"><span class="header-section-number">15.2</span> <code>flexlsx</code> - Exporting <code>flextable</code> to workbooks</a></li>
-  <li><a href="#gtxlsx---exporting-gt-lt-and-html-to-workbooks" id="toc-gtxlsx---exporting-gt-lt-and-html-to-workbooks" class="nav-link" data-scroll-target="#gtxlsx---exporting-gt-lt-and-html-to-workbooks"><span class="header-section-number">15.3</span> <code>gtxlsx</code> - Exporting <code>gt</code>, <code>lt</code> and html to workbooks</a></li>
+  <li><a href="#gtxlsx---exporting-gt-lt-and-html-to-workbooks" id="toc-gtxlsx---exporting-gt-lt-and-html-to-workbooks" class="nav-link" data-scroll-target="#gtxlsx---exporting-gt-lt-and-html-to-workbooks"><span class="header-section-number">15.3</span> <code>gtxlsx</code> - Exporting <code>gt</code>, <code>lt</code> and HTML to workbooks</a></li>
   <li><a href="#openxlsx2extras---extending-openxlsx2" id="toc-openxlsx2extras---extending-openxlsx2" class="nav-link" data-scroll-target="#openxlsx2extras---extending-openxlsx2"><span class="header-section-number">15.4</span> <code>openxlsx2Extras</code> - Extending <code>openxlsx2</code></a></li>
   <li><a href="#ovbars---reading-the-vbaproject.bin" id="toc-ovbars---reading-the-vbaproject.bin" class="nav-link" data-scroll-target="#ovbars---reading-the-vbaproject.bin"><span class="header-section-number">15.5</span> <code>ovbars</code> - Reading the <code>vbaProject.bin</code></a></li>
   <li><a href="#sec-spaghetti" id="toc-sec-spaghetti" class="nav-link" data-scroll-target="#sec-spaghetti"><span class="header-section-number">15.6</span> <code>spaghetti</code> - Helpers for spreadsheet formulas</a></li>
-  <li><a href="#oxview---view-wbworkbooks-in-html" id="toc-oxview---view-wbworkbooks-in-html" class="nav-link" data-scroll-target="#oxview---view-wbworkbooks-in-html"><span class="header-section-number">15.7</span> <code>oxview</code> - view <code>wbWorkbook</code>s in html</a></li>
+  <li><a href="#oxview---view-wbworkbooks-in-html" id="toc-oxview---view-wbworkbooks-in-html" class="nav-link" data-scroll-target="#oxview---view-wbworkbooks-in-html"><span class="header-section-number">15.7</span> <code>oxview</code> - view <code>wbWorkbook</code>s in HTML</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JanMarvin/ox2-book/edit/main/chapters/openxlsx2_extending.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JanMarvin/openxlsx2/issues" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
@@ -494,7 +494,7 @@ div.csl-indent {
 </div>
 <section id="msoc---encrypting-decrypting-workbooks" class="level2" data-number="15.1"><h2 data-number="15.1" class="anchored" data-anchor-id="msoc---encrypting-decrypting-workbooks">
 <span class="header-section-number">15.1</span> <code>msoc</code> - Encrypting / Decrypting workbooks</h2>
-<p>You might want to look at <code>msoc</code> <span class="citation" data-cites="msoc">(<a href="../references.html#ref-msoc" role="doc-biblioref">Garbuszus 2023</a>)</span> for openxml file level encryption/decryption.</p>
+<p>You might want to look at <code>msoc</code> <span class="citation" data-cites="msoc">(<a href="../references.html#ref-msoc" role="doc-biblioref">Garbuszus 2023</a>)</span> for Open XML file-level encryption and decryption.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/msoc/">msoc</a></span><span class="op">)</span></span>
 <span></span>
@@ -505,7 +505,7 @@ div.csl-indent {
 <span></span>
 <span><span class="co"># now we can encrypt it</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/msoc/reference/msoc.html">encrypt</a></span><span class="op">(</span><span class="va">xlsx</span>, <span class="va">xlsx</span>, pass <span class="op">=</span> <span class="st">"msoc"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/RtmpB2icqb/temp_xlsx_24cd207dce54.xlsx"</span></span>
+<span><span class="co">#&gt; [1] "/tmp/RtmpyC2pn5/temp_xlsx_24f029717a37.xlsx"</span></span>
 <span></span>
 <span><span class="co"># the file is encrypted, we can not read it</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/try.html">try</a></span><span class="op">(</span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_load.html">wb_load</a></span><span class="op">(</span><span class="va">xlsx</span><span class="op">)</span><span class="op">)</span></span>
@@ -513,7 +513,7 @@ div.csl-indent {
 <span></span>
 <span><span class="co"># we have to decrypt it first</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/msoc/reference/msoc.html">decrypt</a></span><span class="op">(</span><span class="va">xlsx</span>, <span class="va">xlsx</span>, pass <span class="op">=</span> <span class="st">"msoc"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/RtmpB2icqb/temp_xlsx_24cd207dce54.xlsx"</span></span>
+<span><span class="co">#&gt; [1] "/tmp/RtmpyC2pn5/temp_xlsx_24f029717a37.xlsx"</span></span>
 <span></span>
 <span><span class="co"># now we can load it again</span></span>
 <span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_load.html">wb_load</a></span><span class="op">(</span><span class="va">xlsx</span><span class="op">)</span><span class="op">$</span><span class="fu">to_df</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -527,7 +527,7 @@ div.csl-indent {
 </div>
 </section><section id="flexlsx---exporting-flextable-to-workbooks" class="level2" data-number="15.2"><h2 data-number="15.2" class="anchored" data-anchor-id="flexlsx---exporting-flextable-to-workbooks">
 <span class="header-section-number">15.2</span> <code>flexlsx</code> - Exporting <code>flextable</code> to workbooks</h2>
-<p>Using <code>flexlsx</code> <span class="citation" data-cites="flexlsx">(<a href="../references.html#ref-flexlsx" role="doc-biblioref">Heidler 2024</a>)</span> you can extend <code>openxlsx2</code> to write <code>flextable</code> objects <span class="citation" data-cites="flextable">(<a href="../references.html#ref-flextable" role="doc-biblioref">Gohel and Skintzos 2023</a>)</span> to spreadsheets. Various styling options are supported. A detailed description how to create flextables is given in the flextable book (a link is in the bibliography).</p>
+<p>Using <code>flexlsx</code> <span class="citation" data-cites="flexlsx">(<a href="../references.html#ref-flexlsx" role="doc-biblioref">Heidler 2024</a>)</span>, you can extend <code>openxlsx2</code> to write <code>flextable</code> objects <span class="citation" data-cites="flextable">(<a href="../references.html#ref-flextable" role="doc-biblioref">Gohel and Skintzos 2023</a>)</span> to spreadsheets. Various styling options are supported. A detailed description of how to create flextables is given in the flextable book (a link is in the bibliography).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/pteridin/flexlsx">flexlsx</a></span><span class="op">)</span></span>
 <span></span>
@@ -552,8 +552,8 @@ div.csl-indent {
 </div>
 </div>
 </section><section id="gtxlsx---exporting-gt-lt-and-html-to-workbooks" class="level2" data-number="15.3"><h2 data-number="15.3" class="anchored" data-anchor-id="gtxlsx---exporting-gt-lt-and-html-to-workbooks">
-<span class="header-section-number">15.3</span> <code>gtxlsx</code> - Exporting <code>gt</code>, <code>lt</code> and html to workbooks</h2>
-<p>Using <code>gtxlsx</code> <span class="citation" data-cites="gtxlsx">(<a href="../references.html#ref-gtxlsx" role="doc-biblioref">Garbuszus 2026a</a>)</span> you can extend <code>openxlsx2</code> to write <code>gt</code> objects <span class="citation" data-cites="gt">(<a href="../references.html#ref-gt" role="doc-biblioref">Iannone et al. 2026</a>)</span>, <code>lt</code> objects <span class="citation" data-cites="lt">(<a href="../references.html#ref-lt" role="doc-biblioref">Xie 2026</a>)</span> and html to spreadsheets. Various styling options are supported.</p>
+<span class="header-section-number">15.3</span> <code>gtxlsx</code> - Exporting <code>gt</code>, <code>lt</code> and HTML to workbooks</h2>
+<p>Using <code>gtxlsx</code> <span class="citation" data-cites="gtxlsx">(<a href="../references.html#ref-gtxlsx" role="doc-biblioref">Garbuszus 2026a</a>)</span>, you can extend <code>openxlsx2</code> to write <code>gt</code> objects <span class="citation" data-cites="gt">(<a href="../references.html#ref-gt" role="doc-biblioref">Iannone et al. 2026</a>)</span>, <code>lt</code> objects <span class="citation" data-cites="lt">(<a href="../references.html#ref-lt" role="doc-biblioref">Xie 2026</a>)</span> and HTML to spreadsheets. Various styling options are supported.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://gt.rstudio.com">gt</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/gtxlsx/">gtxlsx</a></span><span class="op">)</span></span>
@@ -591,8 +591,8 @@ div.csl-indent {
 </section><section id="openxlsx2extras---extending-openxlsx2" class="level2" data-number="15.4"><h2 data-number="15.4" class="anchored" data-anchor-id="openxlsx2extras---extending-openxlsx2">
 <span class="header-section-number">15.4</span> <code>openxlsx2Extras</code> - Extending <code>openxlsx2</code>
 </h2>
-<p>Early in development, <code>openxlsx2Extras</code> <span class="citation" data-cites="openxlsx2Extras">(<a href="../references.html#ref-openxlsx2Extras" role="doc-biblioref">Pousson 2024</a>)</span> allows extending various functions for user convenience or for features, that are more focused on working along <code>openxlsx2</code> and therefore are not necessary a requirement for the package itself.</p>
-<p>One example (more can be found on the project github and pkgdown pages) is the following.</p>
+<p>Early in development, <code>openxlsx2Extras</code> <span class="citation" data-cites="openxlsx2Extras">(<a href="../references.html#ref-openxlsx2Extras" role="doc-biblioref">Pousson 2024</a>)</span> allows you to extend various functions for user convenience or for features that complement <code>openxlsx2</code> and are therefore not necessarily required by the package itself.</p>
+<p>One example (more can be found on the project’s GitHub and pkgdown pages) is the following.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/elipousson/openxlsx2Extras">openxlsx2Extras</a></span><span class="op">)</span></span>
 <span></span>
@@ -610,7 +610,7 @@ div.csl-indent {
 </section><section id="ovbars---reading-the-vbaproject.bin" class="level2" data-number="15.5"><h2 data-number="15.5" class="anchored" data-anchor-id="ovbars---reading-the-vbaproject.bin">
 <span class="header-section-number">15.5</span> <code>ovbars</code> - Reading the <code>vbaProject.bin</code>
 </h2>
-<p>Another niche package is <code>ovbars</code> <span class="citation" data-cites="ovbars">(<a href="../references.html#ref-ovbars" role="doc-biblioref">Garbuszus 2024</a>)</span>. This package allows reading the binary blob that contains macros in <code>xlsm</code> and potentially <code>xlsb</code> files. The package allows extracting the VBA code.</p>
+<p>Another niche package is <code>ovbars</code> <span class="citation" data-cites="ovbars">(<a href="../references.html#ref-ovbars" role="doc-biblioref">Garbuszus 2024</a>)</span>. This package allows reading the binary blob that contains macros in <code>xlsm</code> and potentially <code>xlsb</code> files. The package allows you to extract the VBA code.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"https://github.com/JanMarvin/openxlsx-data/raw/refs/heads/main"</span></span>
 <span><span class="va">fl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="va">url</span>, <span class="st">"gh_issue_416.xlsm"</span><span class="op">)</span></span>
@@ -633,7 +633,7 @@ div.csl-indent {
 </div>
 </section><section id="sec-spaghetti" class="level2" data-number="15.6"><h2 data-number="15.6" class="anchored" data-anchor-id="sec-spaghetti">
 <span class="header-section-number">15.6</span> <code>spaghetti</code> - Helpers for spreadsheet formulas</h2>
-<p>Modern spreadsheet formulas look differently on the XML level and that is just the beginning of the many wonderful issues that come along with spreadsheet formulas. Here <code>spaghetti</code> <span class="citation" data-cites="spaghetti">(<a href="../references.html#ref-spaghetti" role="doc-biblioref">Garbuszus 2026c</a>)</span> should be a help.</p>
+<p>Modern spreadsheet formulas look different at the XML level and that is just the beginning of the many wonderful issues that come along with spreadsheet formulas. The <code>spaghetti</code> package <span class="citation" data-cites="spaghetti">(<a href="../references.html#ref-spaghetti" role="doc-biblioref">Garbuszus 2026c</a>)</span> can help with this.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">spaghetti</span><span class="op">)</span></span>
 <span></span>
@@ -675,8 +675,8 @@ div.csl-indent {
 </div>
 <p>It also provides a linter and can handle translations.</p>
 </section><section id="oxview---view-wbworkbooks-in-html" class="level2" data-number="15.7"><h2 data-number="15.7" class="anchored" data-anchor-id="oxview---view-wbworkbooks-in-html">
-<span class="header-section-number">15.7</span> <code>oxview</code> - view <code>wbWorkbook</code>s in html</h2>
-<p><span class="citation" data-cites="oxview">(<a href="../references.html#ref-oxview" role="doc-biblioref">Garbuszus 2026b</a>)</span> bundles the javascript library <code>office-open-xml-viewer</code> (https://github.com/yukiyokotani/office-open-xml-viewer) in an R package that allows viewing and interacting with spreadsheets via the RStudio viewer pane or any html browser. The library allows not only viewing <code>openxlsx2</code> files, but all Office Open XML files. So <code>pptx</code> and <code>docx</code> are supported as well. At the moment (Sep 2026) the library is actively developed and there are still various fixes implemented.</p>
+<span class="header-section-number">15.7</span> <code>oxview</code> - view <code>wbWorkbook</code>s in HTML</h2>
+<p><span class="citation" data-cites="oxview">(<a href="../references.html#ref-oxview" role="doc-biblioref">Garbuszus 2026b</a>)</span> bundles the JavaScript library <code>office-open-xml-viewer</code> (https://github.com/yukiyokotani/office-open-xml-viewer) in an R package that allows viewing and interacting with spreadsheets via the RStudio viewer pane or any web browser. The library allows you to view not only <code>openxlsx2</code> files but all Office Open XML files. So <code>pptx</code> and <code>docx</code> are supported as well. At the moment (Sep 2026), the library is actively developed and various fixes are still being implemented.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="fu">oxview</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/oxview/man/ox_view.html">ox_view</a></span><span class="op">(</span><span class="va">wb</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

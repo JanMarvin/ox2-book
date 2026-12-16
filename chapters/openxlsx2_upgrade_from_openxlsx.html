@@ -483,7 +483,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </header><section id="basic-read-and-write-functions" class="level2" data-number="14.1"><h2 data-number="14.1" class="anchored" data-anchor-id="basic-read-and-write-functions">
 <span class="header-section-number">14.1</span> Basic read and write functions</h2>
-<p>Welcome to the <code>openxlsx2</code> update vignette. In this vignette we will take some common code examples from <code>openxlsx</code> and show you how similar results can be replicated in <code>openxlsx2</code>. Thank you for taking a look, and let’s get started. While previous <code>openxlsx</code> functions used the <code>.</code> in function calls, as well as camelCase, we have tried to switch to snake_case (this is still a work in progress, there may still be function arguments that use camelCase).</p>
+<p>Welcome to the <code>openxlsx2</code> update vignette. In this vignette, we will take some common code examples from <code>openxlsx</code> and show you how similar results can be replicated in <code>openxlsx2</code>. Thank you for taking a look, and let’s get started. While previous <code>openxlsx</code> functions used the <code>.</code> in function calls, as well as camelCase, we have tried to switch to snake_case (this is still a work in progress; there may still be function arguments that use camelCase).</p>
 <section id="read-xlsx-or-xlsm-files" class="level3" data-number="14.1.1"><h3 data-number="14.1.1" class="anchored" data-anchor-id="read-xlsx-or-xlsm-files">
 <span class="header-section-number">14.1.1</span> Read xlsx or xlsm files</h3>
 <p>The basic read function changed from <code>read.xlsx</code> to <code>read_xlsx</code>. Using a default xlsx file included in the package:</p>
@@ -513,10 +513,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; 11 FALSE    3   NA  67.3     i 2023-12-25         &lt;NA&gt;       3     &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 12    NA    1   NA   123  &lt;NA&gt; 2023-07-31         &lt;NA&gt;     122     &lt;NA&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>As you can see, we return the spreadsheet return codes (e.g., <code>#NUM</code>) in openxlsx2. Another thing to see above, we return the cell row as rowname for the data frame returned. <code>openxlsx2</code> should return a data frame of the selected size, even if it empty. If you preferred <code>openxlsx::readWorkbook()</code> this has become <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_read()</a></code>. All of these are wrappers for the newly introduced function <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df()</a></code> which provides the most options. <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">read_xlsx()</a></code> and <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_read()</a></code> were created for backward comparability.</p>
+<p>As you can see, we return the spreadsheet return codes (e.g., <code>#NUM</code>) in openxlsx2. As shown above, the data frame can use the cell row numbers as row names. <code>openxlsx2</code> should return a data frame of the selected size, even if it is empty. If you preferred <code>openxlsx::readWorkbook()</code>, this has become <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_read()</a></code>. All of these are wrappers for the newly introduced function <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df()</a></code>, which provides the most options. <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">read_xlsx()</a></code> and <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_read()</a></code> were created for backward compatibility.</p>
 </section></section><section id="write-xlsx-files" class="level2" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="write-xlsx-files">
 <span class="header-section-number">14.2</span> Write xlsx files</h2>
-<p>Basic writing in <code>openxlsx2</code> behaves identical to <code>openxlsx</code>. Though be aware that <code>overwrite</code> is an optional parameter in <code>openxlsx2</code> and just like in other functions like <code>base::write.csv()</code> if you write onto an existing file name, this file will be replaced.</p>
+<p>Basic writing in <code>openxlsx2</code> behaves identically to <code>openxlsx</code>. Be aware, though, that <code>overwrite</code> is an optional parameter in <code>openxlsx2</code> and, as with functions such as <code><a href="https://rdrr.io/r/utils/write.table.html">utils::write.csv()</a></code>, writing to an existing filename will replace that file.</p>
 <p>Setting the output to some temporary xlsx file</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">output</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/temp_xlsx.html">temp_xlsx</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -533,21 +533,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="basic-workbook-functions" class="level2" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="basic-workbook-functions">
 <span class="header-section-number">14.3</span> Basic workbook functions</h2>
-<p>Workbook functions have been renamed to begin with <code>wb_</code> there are plenty of these in the package, therefore looking at the man pages seems to be the fastest way. Yet, it all begins with loading the workbook.</p>
+<p>Workbook functions have been renamed to begin with <code>wb_</code>. There are plenty of these in the package, so looking at the man pages seems to be the fastest way. Yet, it all begins with loading the workbook.</p>
 <section id="loading-a-workbook" class="level3" data-number="14.3.1"><h3 data-number="14.3.1" class="anchored" data-anchor-id="loading-a-workbook">
 <span class="header-section-number">14.3.1</span> Loading a workbook</h3>
-<p>A major feature in <code>openxlsx</code> are workbooks. Obviously they remain a central piece in <code>openxlsx2</code>. Previous you would load them with:</p>
+<p>Workbooks are a major feature of <code>openxlsx</code>. Obviously, they remain a central piece in <code>openxlsx2</code>. Previously, you would load them with:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu">openxlsx</span><span class="fu">::</span><span class="fu">loadWorkbook</span><span class="op">(</span>file <span class="op">=</span> <span class="va">file</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>In <code>openxlsx2</code> loading was changed to:</p>
+<p>In <code>openxlsx2</code>, loading was changed to:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_load.html">wb_load</a></span><span class="op">(</span>file <span class="op">=</span> <span class="va">file</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>There are plenty of functions to interact with workbooks and we will not describe every single one here. A detailed list can be found over at <a href="https://janmarvin.github.io/openxlsx2/reference/index.html">our references</a></p>
 </section><section id="styles" class="level3" data-number="14.3.2"><h3 data-number="14.3.2" class="anchored" data-anchor-id="styles">
 <span class="header-section-number">14.3.2</span> Styles</h3>
-<p>One of the biggest user facing change was the removal of the <code>stylesObject</code>. In the following section we use code from <a href="https://ycphs.github.io/openxlsx/reference/addStyle.html"><code>openxlsx::addStyle()</code></a></p>
+<p>One of the biggest user-facing changes was the removal of the <code>stylesObject</code>. In the following section, we use code from <a href="https://ycphs.github.io/openxlsx/reference/addStyle.html"><code>openxlsx::addStyle()</code></a></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># openxlsx</span></span>
 <span><span class="co">## Create a new workbook</span></span>
@@ -583,7 +583,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">add_data</span><span class="op">(</span>dims <span class="op">=</span> <span class="st">"A1"</span>, x <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The code above uses chaining. If you prefer piping, we provide the chained functions with the prefix <code>wb_</code> so <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_worksheet.html">wb_add_worksheet()</a></code>, <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data.html">wb_add_data()</a></code>, <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_border.html">wb_add_border()</a></code> and <code><a href="https://janmarvin.github.io/openxlsx2/reference/col_widths-wb.html">wb_set_col_widths()</a></code> would be the functions to use with pipes <code>|&gt;</code> or <code>%&gt;%</code>.</p>
-<p>With pipes the code from above becomes</p>
+<p>With pipes, the code above becomes:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># openxlsx2 with pipes</span></span>
 <span><span class="va">border_color</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_color.html">wb_color</a></span><span class="op">(</span>hex <span class="op">=</span> <span class="st">"4F81BD"</span><span class="op">)</span></span>
@@ -645,7 +645,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  operator <span class="op">=</span> <span class="st">"between"</span>, value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">9</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>looks in <code>openxlsx2</code> something like this:</p>
+<p>looks something like this in <code>openxlsx2</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># openxlsx2 with chains</span></span>
 <span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
@@ -674,10 +674,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="saving" class="level3" data-number="14.3.5"><h3 data-number="14.3.5" class="anchored" data-anchor-id="saving">
 <span class="header-section-number">14.3.5</span> Saving</h3>
-<p>Saving has been switched from <code>saveWorbook()</code> to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_save.html">wb_save()</a></code> and opening a workbook has been switched from <code>openXL()</code> to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_open.html">wb_open()</a></code>.</p>
+<p>Saving has been switched from <code>saveWorkbook()</code> to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_save.html">wb_save()</a></code> and opening a workbook has been switched from <code>openXL()</code> to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_open.html">wb_open()</a></code>.</p>
 </section><section id="style-helper" class="level3" data-number="14.3.6"><h3 data-number="14.3.6" class="anchored" data-anchor-id="style-helper">
 <span class="header-section-number">14.3.6</span> Style helper</h3>
-<p>There is a custom style helper <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_style.html">wb_add_style()</a></code> available at <a href="https://github.com/JanMarvin/openxlsx2/discussions/1418" class="uri">https://github.com/JanMarvin/openxlsx2/discussions/1418</a>, not to be confused with the <code>openxlsx2</code> function with an identical name, meaningful function names are hard to find). With this, it should be possible to keep the <code>openxlsx</code> style objects and convert them to <code>openxlsx2</code> style functions when saving. This function uses some internal <code>openxlsx2</code> functions and should only be used for a transition phase, when switching from <code>openxlsx</code> to <code>openxlsx2</code>.</p>
+<p>There is a custom style helper <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_style.html">wb_add_style()</a></code> available at <a href="https://github.com/JanMarvin/openxlsx2/discussions/1418" class="uri">https://github.com/JanMarvin/openxlsx2/discussions/1418</a>, not to be confused with the <code>openxlsx2</code> function with an identical name (meaningful function names are hard to find). With this, it should be possible to keep the <code>openxlsx</code> style objects and convert them to <code>openxlsx2</code> style functions when saving. This function uses some internal <code>openxlsx2</code> functions and should only be used for a transition phase, when switching from <code>openxlsx</code> to <code>openxlsx2</code>.</p>
 
 
 </section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">

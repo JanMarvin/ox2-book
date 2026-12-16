@@ -446,8 +446,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <a href="#colors-text-rotation-and-number-formats" id="toc-colors-text-rotation-and-number-formats" class="nav-link active" data-scroll-target="#colors-text-rotation-and-number-formats"><span class="header-section-number">5.1</span> Colors, text rotation and number formats</a>
   <ul class="collapse">
-<li><a href="#the-quick-way-using-high-level-functions" id="toc-the-quick-way-using-high-level-functions" class="nav-link" data-scroll-target="#the-quick-way-using-high-level-functions"><span class="header-section-number">5.1.1</span> the quick way: using high-level functions</a></li>
-  <li><a href="#the-long-way-using-bare-metal-functions" id="toc-the-long-way-using-bare-metal-functions" class="nav-link" data-scroll-target="#the-long-way-using-bare-metal-functions"><span class="header-section-number">5.1.2</span> the long way: using bare-metal functions</a></li>
+<li><a href="#the-quick-way-using-high-level-functions" id="toc-the-quick-way-using-high-level-functions" class="nav-link" data-scroll-target="#the-quick-way-using-high-level-functions"><span class="header-section-number">5.1.1</span> The quick way: using high-level functions</a></li>
+  <li><a href="#the-long-way-using-bare-metal-functions" id="toc-the-long-way-using-bare-metal-functions" class="nav-link" data-scroll-target="#the-long-way-using-bare-metal-functions"><span class="header-section-number">5.1.2</span> The long way: using bare-metal functions</a></li>
   </ul>
 </li>
   <li>
@@ -458,7 +458,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul>
 </li>
   <li>
-<a href="#modifying-the-column-and-row-widths" id="toc-modifying-the-column-and-row-widths" class="nav-link" data-scroll-target="#modifying-the-column-and-row-widths"><span class="header-section-number">5.3</span> Modifying the column and row widths</a>
+<a href="#modifying-column-widths-and-row-heights" id="toc-modifying-column-widths-and-row-heights" class="nav-link" data-scroll-target="#modifying-column-widths-and-row-heights"><span class="header-section-number">5.3</span> Modifying column widths and row heights</a>
   <ul class="collapse">
 <li><a href="#wb_set_col_widths" id="toc-wb_set_col_widths" class="nav-link" data-scroll-target="#wb_set_col_widths"><span class="header-section-number">5.3.1</span> wb_set_col_widths</a></li>
   <li><a href="#wb_set_row_heights" id="toc-wb_set_row_heights" class="nav-link" data-scroll-target="#wb_set_row_heights"><span class="header-section-number">5.3.2</span> wb_set_row_heights</a></li>
@@ -502,7 +502,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header><p>Welcome to the <code>openxlsx2</code> styling manual. This guide demonstrates how to transform raw data into professional reports by applying custom styles to your worksheets. You will learn how to manage colors, fonts, and borders using both high-level convenience functions and ‘bare-metal’ technical approaches, as well as how to modify existing openxml workbooks directly within R.</p>
 <section id="colors-text-rotation-and-number-formats" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="colors-text-rotation-and-number-formats">
 <span class="header-section-number">5.1</span> Colors, text rotation and number formats</h2>
-<p>Below we show you two ways how to create styled tables with <code>openxlsx2</code> one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table. We show both ways to create styles in <code>openxlsx2</code> to show how you could build on our functions or create your very own functions.</p>
+<p>Below, we show you two ways to create styled tables with <code>openxlsx2</code>: one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table. We demonstrate both ways to create styles in <code>openxlsx2</code> so that you can see how you could build on our functions or create your very own functions.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -512,7 +512,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <section id="the-quick-way-using-high-level-functions" class="level3" data-number="5.1.1"><h3 data-number="5.1.1" class="anchored" data-anchor-id="the-quick-way-using-high-level-functions">
-<span class="header-section-number">5.1.1</span> the quick way: using high-level functions</h3>
+<span class="header-section-number">5.1.1</span> The quick way: using high-level functions</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/openxlsx2/">openxlsx2</a></span><span class="op">)</span></span>
 <span></span>
@@ -554,7 +554,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co"># wb$open()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="the-long-way-using-bare-metal-functions" class="level3" data-number="5.1.2"><h3 data-number="5.1.2" class="anchored" data-anchor-id="the-long-way-using-bare-metal-functions">
-<span class="header-section-number">5.1.2</span> the long way: using bare-metal functions</h3>
+<span class="header-section-number">5.1.2</span> The long way: using bare-metal functions</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># create workbook</span></span>
 <span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_worksheet.html">wb_add_worksheet</a></span><span class="op">(</span><span class="st">"test"</span><span class="op">)</span></span>
@@ -644,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">5.2</span> Working with number formats</h2>
 <section id="numfmts" class="level3" data-number="5.2.1"><h3 data-number="5.2.1" class="anchored" data-anchor-id="numfmts">
 <span class="header-section-number">5.2.1</span> numfmts</h3>
-<p>Per default <code>openxlsx2</code> will pick up number formats for selected R classes.</p>
+<p>By default <code>openxlsx2</code> will pick up number formats for selected R classes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Create Workbook object and add worksheets</span></span>
 <span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -724,8 +724,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span><span class="st">"openxlsx2.datetimeFormat"</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span><span class="st">"openxlsx2.numFmt"</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section></section><section id="modifying-the-column-and-row-widths" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="modifying-the-column-and-row-widths">
-<span class="header-section-number">5.3</span> Modifying the column and row widths</h2>
+</section></section><section id="modifying-column-widths-and-row-heights" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="modifying-column-widths-and-row-heights">
+<span class="header-section-number">5.3</span> Modifying column widths and row heights</h2>
 <section id="wb_set_col_widths" class="level3" data-number="5.3.1"><h3 data-number="5.3.1" class="anchored" data-anchor-id="wb_set_col_widths">
 <span class="header-section-number">5.3.1</span> wb_set_col_widths</h3>
 <div class="cell">
@@ -798,7 +798,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="styled-table" class="level3" data-number="5.4.2"><h3 data-number="5.4.2" class="anchored" data-anchor-id="styled-table">
 <span class="header-section-number">5.4.2</span> styled table</h3>
-<p>Below we show you two ways how to create styled tables with <code>openxlsx2</code> one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table.</p>
+<p>Below, we show you two ways to create styled tables with <code>openxlsx2</code>: one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -808,7 +808,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <section id="the-quick-way-using-high-level-functions-1" class="level4" data-number="5.4.2.1"><h4 data-number="5.4.2.1" class="anchored" data-anchor-id="the-quick-way-using-high-level-functions-1">
-<span class="header-section-number">5.4.2.1</span> the quick way: using high-level functions</h4>
+<span class="header-section-number">5.4.2.1</span> The quick way: using high-level functions</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># add some dummy data to the worksheet</span></span>
 <span><span class="va">mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, ncol <span class="op">=</span> <span class="fl">2</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -836,8 +836,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    top_border <span class="op">=</span> <span class="cn">NULL</span>, left_border <span class="op">=</span> <span class="cn">NULL</span>, right_border <span class="op">=</span> <span class="cn">NULL</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="the-long-way-creating-everything-from-the-bone" class="level4" data-number="5.4.2.2"><h4 data-number="5.4.2.2" class="anchored" data-anchor-id="the-long-way-creating-everything-from-the-bone">
-<span class="header-section-number">5.4.2.2</span> the long way: creating everything from the bone</h4>
+</section><section id="the-long-way-using-bare-metal-functions-1" class="level4" data-number="5.4.2.2"><h4 data-number="5.4.2.2" class="anchored" data-anchor-id="the-long-way-using-bare-metal-functions-1">
+<span class="header-section-number">5.4.2.2</span> The long way: using bare-metal functions</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># add some dummy data to the worksheet</span></span>
 <span><span class="va">mat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, ncol <span class="op">=</span> <span class="fl">2</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -914,7 +914,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="copy-cell-styles" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="copy-cell-styles">
 <span class="header-section-number">5.6</span> Copy cell styles</h2>
-<p>It is possible to copy the styles of several cells at once. In the following example, the styles of some cells from a formatted workbook are applied to a previously empty cell range. Be careful though, <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_cell_style.html">wb_get_cell_style()</a></code> returns only some styles, so you have to make sure that the copy-from and copy-to dimensions match in a meaningful way.</p>
+<p>It is possible to copy the styles of several cells at once. In the following example, the styles of some cells from a formatted workbook are applied to a previously empty cell range. Be careful, though: <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_cell_style.html">wb_get_cell_style()</a></code> returns only some styles, so you have to make sure that the copy-from and copy-to dimensions match in a meaningful way.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">xl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"oxlsx2_sheet.xlsx"</span>, package <span class="op">=</span> <span class="st">"openxlsx2"</span><span class="op">)</span></span>
 <span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_load.html">wb_load</a></span><span class="op">(</span><span class="va">xl</span><span class="op">)</span></span>
@@ -931,7 +931,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="style-strings" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="style-strings">
 <span class="header-section-number">5.7</span> Style strings</h2>
-<p>Using <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code> is possible to style strings independently of the cell containing the string.</p>
+<p>Using <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code>, it is possible to style strings independently of the cell containing the string.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">txt</span> <span class="op">&lt;-</span></span>
 <span>  <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt</a></span><span class="op">(</span><span class="st">"Embracing the full potential of "</span><span class="op">)</span> <span class="op">+</span></span>
@@ -950,7 +950,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>As shown above it is possible to combine multiple styles together into a longer string. It is even possible to use <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code> as <code>na.strings</code>:</p>
+<p>As shown above, it is possible to combine multiple styles into a longer string. It is even possible to use <code><a href="https://janmarvin.github.io/openxlsx2/reference/fmt_txt.html">fmt_txt()</a></code> as <code>na.strings</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">mtcars</span></span>
 <span><span class="va">df</span><span class="op">[</span><span class="va">df</span> <span class="op">&lt;</span> <span class="fl">4</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
@@ -969,7 +969,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="create-custom-table-styles" class="level2" data-number="5.8"><h2 data-number="5.8" class="anchored" data-anchor-id="create-custom-table-styles">
 <span class="header-section-number">5.8</span> Create custom table styles</h2>
-<p>With <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_tablestyle.html">create_tablestyle()</a></code> it is possible to create your own table styles. This function uses <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_dxfs_style.html">create_dxfs_style()</a></code> (just like your spreadsheet software does). Therefore, it is not quite as user-friendly. The following example shows how the function creates a red table style. The various dxfs styles must be created and assigned to the workbook (similar styles are used in conditional formatting). In <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_tablestyle.html">create_tablestyle()</a></code> these styles are assigned to the table style elements. Once the table style is created, it must also be assigned to the workbook. After that you can use it in the workbook like any other table style.</p>
+<p>With <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_tablestyle.html">create_tablestyle()</a></code>, it is possible to create your own table styles. This function uses <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_dxfs_style.html">create_dxfs_style()</a></code> (just like your spreadsheet software does). Therefore, it is not quite as user-friendly. The following example shows how the function creates a red table style. The various dxfs styles must be created and assigned to the workbook (similar styles are used in conditional formatting). In <code><a href="https://janmarvin.github.io/openxlsx2/reference/create_tablestyle.html">create_tablestyle()</a></code>, these styles are assigned to the table style elements. Once the table style is created, it must also be assigned to the workbook. After that, you can use it in the workbook like any other table style.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># a red table style</span></span>
 <span><span class="va">dx0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/create_dxfs_style.html">create_dxfs_style</a></span><span class="op">(</span></span>
@@ -1245,11 +1245,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;  a:accent4  a:accent5  a:accent6    a:hlink a:folHlink </span></span>
 <span><span class="co">#&gt;  "#8e03a3"  "#c99c00"  "#c9211e"  "#0000ee"  "#551a8b"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>An example how <code>openxlsx2</code> got the themes and colors from spreadsheets can be found in the <code>inst</code> folder, this should make it possible to extract or create custom themes, for example, aligned with corporate identity.</p>
+<p>An example of how <code>openxlsx2</code> obtains themes and colors from spreadsheets can be found in the <code>inst</code> folder. This should make it possible to extract or create custom themes, for example, aligned with corporate identity.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html">system.file</a></span><span class="op">(</span><span class="st">"extdata/themes.R"</span>, package <span class="op">=</span> <span class="st">"openxlsx2"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section><section id="styled-columns-rows" class="level2" data-number="5.11"><h2 data-number="5.11" class="anchored" data-anchor-id="styled-columns-rows">
 <span class="header-section-number">5.11</span> Styled columns / rows</h2>
-<p>In addition to individually styled cells, spreadsheets can also have styled columns and rows. Though, these column and row styles are overridden by cell styles. Therefore, if a row is filled with yellow, initialized cells in this row are not impacted by the yellow color. Therefore it is required to individually style these cells too.</p>
+<p>In addition to individually styled cells, spreadsheets can also have styled columns and rows. However, these column and row styles are overridden by cell styles. Therefore, if a row is filled with yellow, initialized cells in this row are not impacted by the yellow color. These cells must therefore also be styled individually.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -1284,8 +1284,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Styling columns and rows is quicker and memory efficient. In the first example all columns are modified, but the entire modification can be boiled down to a single XML string.</p>
-<p>A neat example of this is the following: a user wanted to lock certain cells on a worksheet. To achieve this, we have to apply an unlocked style to the entire worksheet. Afterwards we can select a few cells that we want to lock.</p>
+<p>Styling columns and rows is quicker and more memory-efficient. In the first example, all columns are modified, but the entire modification can be boiled down to a single XML string.</p>
+<p>A neat example of this is the following: a user wanted to lock certain cells on a worksheet. To achieve this, we have to apply an unlocked style to the entire worksheet. Afterward, we can select a few cells that we want to lock.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -1320,7 +1320,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section><section id="styling-with-dims" class="level2" data-number="5.12"><h2 data-number="5.12" class="anchored" data-anchor-id="styling-with-dims">
 <span class="header-section-number">5.12</span> Styling with <code>dims</code>
 </h2>
-<p>It is possible to style multiple cells at once using <code>dims</code>. This is way faster than looping over rows, columns or both as would be required in the example below.</p>
+<p>It is possible to style multiple cells at once using <code>dims</code>. This is much faster than looping over rows, columns or both as would be required in the example below.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
 <span><span class="va">mm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">1</span>, <span class="fl">2500</span>, <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">50</span>, <span class="fl">50</span><span class="op">)</span></span>

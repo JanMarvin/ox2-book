@@ -496,10 +496,10 @@ div.csl-indent {
   
 
 
-</header><p>Pivot tables are a feature of spreadsheet software dating back to Lotus Improv. They allow creating interactive tables to aggregate data that still allows the user to modify the table, by changing the aggregation function or variables. Pivot tables are frequently used in reports to create something like a dashboard.</p>
-<p>Even though they are a long requested feature, it took a while until support was added to <code>openxlsx2</code>. Since release 0.5 users are able to use <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code> and since then support was further improved and now it is also possible to add slicers to pivot tables. Slicers further increase the dashboard character of pivot tables, as they provide a button interface to filter the pivot table.</p>
-<p>The state of pivot tables is now that they work quite well, though they bring a few features users should be aware of. Most importantly, our function only provides the spreadsheet with an instruction set how to create the pivot table, while the actual sheet where the table is supposed to appear remains empty until it is evaluated by the spreadsheet software. This is similar to our approach with formulas.</p>
-<p>Please, though, be a little careful if you start experimenting with pivot table params as there are actual cases, where the instruction set results into spreadsheet software crashes. Make copies and try to prevent some headaches afterwards. Also it is a good idea to check the expected outcome of a pivot table. We will make use of the <a href="http://www.pivottabler.org.uk/">pivottabler</a> package for this in this chapter, but there are obviously other ways in base R, or the many data wrangling packages like <a href="https://r-datatable.com">data.table</a>, <a href="https://dplyr.tidyverse.org">dplyr</a> or <code>{polars}</code>.</p>
+</header><p>Pivot tables are a feature of spreadsheet software dating back to Lotus Improv. They allow you to create interactive tables that aggregate data while still allowing the user to modify the table by changing the aggregation function or variables. Pivot tables are frequently used in reports to create something like a dashboard.</p>
+<p>Even though they are a long-requested feature, it took a while until support was added to <code>openxlsx2</code>. Since release 0.5, users have been able to use <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code> and support has since improved so that it is now also possible to add slicers to pivot tables. Slicers further increase the usefulness of pivot tables in dashboards, as they provide a button interface to filter the pivot table.</p>
+<p>Pivot tables now work quite well, though there are a few limitations users should be aware of. Most importantly, our function only provides the spreadsheet with instructions on how to create the pivot table, while the actual sheet where the table is supposed to appear remains empty until it is evaluated by the spreadsheet software. This is similar to our approach with formulas.</p>
+<p>Please, though, be a little careful if you start experimenting with pivot table parameters, as there are cases where the instructions can cause spreadsheet software to crash. Make copies and try to prevent some headaches afterwards. It is also a good idea to check the expected outcome of a pivot table. We will make use of the <a href="http://www.pivottabler.org.uk/">pivottabler</a> package for this in this chapter, but there are obviously other ways in base R, or the many data wrangling packages like <a href="https://r-datatable.com">data.table</a>, <a href="https://dplyr.tidyverse.org">dplyr</a> or <code>{polars}</code>.</p>
 <section id="adding-pivot-tables" class="level2" data-number="9.1"><h2 data-number="9.1" class="anchored" data-anchor-id="adding-pivot-tables">
 <span class="header-section-number">9.1</span> Adding pivot tables</h2>
 <div class="cell">
@@ -543,10 +543,10 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>Unlike <code>pivottabler</code> the pivot tables in <code>openxlsx2</code> are not evaluated. Therefore there is nothing in the sheet region <code>A3:F11</code> and if you write something here, spreadsheet software will complain.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Unlike those in <code>pivottabler</code>, the pivot tables in <code>openxlsx2</code> are not evaluated. Therefore, there is nothing in the sheet region <code>A3:F11</code> and if you write something here, spreadsheet software will complain.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <section id="filter-row-column-and-data" class="level3" data-number="9.1.1"><h3 data-number="9.1.1" class="anchored" data-anchor-id="filter-row-column-and-data">
 <span class="header-section-number">9.1.1</span> Filter, row, column, and data</h3>
-<p>Similar to pivot tables in Excel, it is possible to assign variables to the table dimensions filter, row, column, and data. It is not required to have all dimensions filled. You can assign each variable only once per dimension, but can combine multiple variables.</p>
+<p>Similar to pivot tables in Excel, it is possible to assign variables to the table dimensions filter, row, column, and data. Not all dimensions need to be filled. You can assign each variable only once per dimension, but can combine multiple variables.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
@@ -571,7 +571,7 @@ div.csl-indent {
 </div>
 </section><section id="sorting" class="level3" data-number="9.1.2"><h3 data-number="9.1.2" class="anchored" data-anchor-id="sorting">
 <span class="header-section-number">9.1.2</span> Sorting</h3>
-<p>Using <code>sort_item</code> it is possible to order the pivot table. <code>sort_item</code> can take either integers or characters, the latter is beneficial in cases as below, where the variable you want to sort is a factor. Though, be aware that pivot table uses a different approach to distinct unique elements and that <code>Berlin</code> and <code>BERLIN</code> are identical to it. You can check for distinct cases with <code>openxlsx2:::distinct()</code>.</p>
+<p>Using <code>sort_item</code>, it is possible to order the pivot table. <code>sort_item</code> can take either integers or characters. The latter is useful in cases such as the one below, where the variable you want to sort is a factor. Be aware that the pivot table uses a different approach to identifying distinct elements and that <code>Berlin</code> and <code>BERLIN</code> are identical to it. You can check for distinct cases with <code>openxlsx2:::distinct()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tbl_prueba_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  var_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html">as.Date</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span></span>
@@ -646,7 +646,7 @@ div.csl-indent {
 </div>
 </section><section id="styling-pivot-tables" class="level3" data-number="9.1.4"><h3 data-number="9.1.4" class="anchored" data-anchor-id="styling-pivot-tables">
 <span class="header-section-number">9.1.4</span> Styling pivot tables</h3>
-<p>There is no real support for individual pivot table styles. Aside from the default style, it is possible to disable the style and to apply auto format styles (for various styles see annex <code>G.3 - Built-in PivotTable AutoFormats</code> of <span class="citation" data-cites="ECMA16pt1">ECMA-376-1 (<a href="../references.html#ref-ECMA16pt1" role="doc-biblioref">2016</a>)</span>). In the example below style id <code>4099</code> is applied, ids range from <code>4096</code> to <code>4117</code>.</p>
+<p>There is no real support for individual pivot table styles. Aside from the default style, it is possible to disable the style and to apply auto format styles (for various styles see annex <code>G.3 - Built-in PivotTable AutoFormats</code> of <span class="citation" data-cites="ECMA16pt1">ECMA-376-1 (<a href="../references.html#ref-ECMA16pt1" role="doc-biblioref">2016</a>)</span>). In the example below, style ID <code>4099</code> is applied; IDs range from <code>4096</code> to <code>4117</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_worksheet.html">wb_add_worksheet</a></span><span class="op">(</span><span class="st">"table"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -692,7 +692,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>With <code>params</code> it is possible to tweak many pivot table arguments such as <code>params = list(col_header_caption = "test caption")</code>. This way it is also possible to apply built in pivot table styles. The default is <code>PivotStyleLight16</code> (for more built in styles see <code>G.1 Built-in Table Styles</code> of <span class="citation" data-cites="ECMA16pt1">ECMA-376-1 (<a href="../references.html#ref-ECMA16pt1" role="doc-biblioref">2016</a>)</span>).</p>
+<p>With <code>params</code>, it is possible to tweak many pivot table arguments such as <code>params = list(col_header_caption = "test caption")</code>. This also makes it possible to apply built-in pivot table styles. The default is <code>PivotStyleLight16</code> (for more built-in styles see <code>G.1 Built-in Table Styles</code> of <span class="citation" data-cites="ECMA16pt1">ECMA-376-1 (<a href="../references.html#ref-ECMA16pt1" role="doc-biblioref">2016</a>)</span>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_worksheet</span><span class="op">(</span><span class="st">"table"</span><span class="op">)</span><span class="op">$</span></span>
@@ -733,7 +733,7 @@ div.csl-indent {
 </section><section id="pivot-table-dims" class="level3" data-number="9.1.5"><h3 data-number="9.1.5" class="anchored" data-anchor-id="pivot-table-dims">
 <span class="header-section-number">9.1.5</span> Pivot table <code>dims</code>
 </h3>
-<p>It is possible to use dims without end row. This way the entire column is used as input. This obviously is slower than using a fixed range, because the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object will contain each possible row. This is</p>
+<p>It is possible to use <code>dims</code> without an end row. This way, the entire column is used as input. This is obviously slower than using a fixed range, because the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object will contain each possible row.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># original pivot table as reference</span></span>
 <span><span class="va">pt</span> <span class="op">&lt;-</span> <span class="fu">pivottabler</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/pivottabler/man/PivotTable.html">PivotTable</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="op">)</span></span>
@@ -807,8 +807,8 @@ div.csl-indent {
 </div>
 </section></section><section id="adding-slicers-to-pivot-tables" class="level2" data-number="9.2"><h2 data-number="9.2" class="anchored" data-anchor-id="adding-slicers-to-pivot-tables">
 <span class="header-section-number">9.2</span> Adding slicers to pivot tables</h2>
-<p>Since <code>openxlsx2</code> release 1.1 it is possible to add slicers to pivot tables created with <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code>. For this to work you have to provide a name for a pivot table name you are going to add and make sure that the slicer variable is actually ‘activated’ in the pivot table. Adding slicers to loaded pivot tables is not possible and the creation of slicers needs to go hand in hand with a pivot table.</p>
-<p>It is possible to apply slicer styles with <code>params = list(style = "SlicerStyleLight2")</code></p>
+<p>Since <code>openxlsx2</code> release 1.1, it is possible to add slicers to pivot tables created with <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code>. For this to work, you have to provide a name for the pivot table you are going to add and make sure that the slicer variable is actually ‘activated’ in the pivot table. Adding slicers to loaded pivot tables is not possible; slicers must be created alongside the pivot table.</p>
+<p>It is possible to apply slicer styles with <code>params = list(style = "SlicerStyleLight2")</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_worksheet.html">wb_add_worksheet</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -868,7 +868,7 @@ div.csl-indent {
 </div>
 </section><section id="choosing-variable-filters" class="level2" data-number="9.3"><h2 data-number="9.3" class="anchored" data-anchor-id="choosing-variable-filters">
 <span class="header-section-number">9.3</span> Choosing variable filters</h2>
-<p>Using the <code>choose</code> param argument it is possible to select subsets of the data. The code looks like this: <code>choose = c(agegp = 'x &gt; "25-34"')</code>. The variable name as seen in the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object, <code>x</code> is mandatory and some expression that R understands. This can be something like <code>%in%</code>, <code>==</code>, <code>&lt;</code>, <code>&gt;</code>, or <code>!=</code>.</p>
+<p>Using the <code>choose</code> parameter, it is possible to select subsets of the data. The code looks like this: <code>choose = c(agegp = 'x &gt; "25-34"')</code>. Use the variable name as shown in the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object and an expression that R understands; <code>x</code> is mandatory. This can be something like <code>%in%</code>, <code>==</code>, <code>&lt;</code>, <code>&gt;</code>, or <code>!=</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_worksheet.html">wb_add_worksheet</a></span><span class="op">(</span><span class="st">"table"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -913,8 +913,8 @@ div.csl-indent {
 </div>
 </section><section id="final-remarks" class="level2" data-number="9.4"><h2 data-number="9.4" class="anchored" data-anchor-id="final-remarks">
 <span class="header-section-number">9.4</span> Final remarks</h2>
-<p>As of now it is not possible to add charts to pivot tables. This would require pivot table evaluation to construct the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object to use for and access to the area where the pivot table is stored on the sheet.</p>
-<p>It is always a good idea to check that the constructed pivot table and the expected pivot table match. Either construct the pivot table manually or as shown here via <a href="http://www.pivottabler.org.uk/">pivottabler</a> or maybe with either <a href="https://r-datatable.com">data.table</a> or <a href="https://dplyr.tidyverse.org">dplyr</a>. It is a little tricky for <code>openxlsx2</code> to check if the pivot table works, when we have no real way to validate that it does.</p>
+<p>As of now, it is not possible to add charts to pivot tables. This would require pivot table evaluation to construct the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_data.html">wb_data()</a></code> object and access the area where the pivot table is stored on the sheet.</p>
+<p>It is always a good idea to check that the constructed pivot table and the expected pivot table match. Either construct the pivot table manually or as shown here via <a href="http://www.pivottabler.org.uk/">pivottabler</a> or maybe with either <a href="https://r-datatable.com">data.table</a> or <a href="https://dplyr.tidyverse.org">dplyr</a>. It is a little tricky for <code>openxlsx2</code> to check whether the pivot table works when we have no real way to validate that it does.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -924,7 +924,7 @@ ECMA-376-1. 2016. <em>Office Open XML File Formats — Fundamentals and Markup L
 </div>
 </section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
 <ol>
-<li id="fn1"><p>It should be possible to integrate results similar to <code>pivottabler</code> into <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code> so that you should be able to have evaluated pivot tables straight ahead. Pull requests are welcome.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>It should be possible to integrate results similar to <code>pivottabler</code> into <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_pivot_table.html">wb_add_pivot_table()</a></code> so that you should be able to have evaluated pivot tables straight away. Pull requests are welcome.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

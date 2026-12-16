@@ -451,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <a href="#examples-combining-data-validation-and-formulas" id="toc-examples-combining-data-validation-and-formulas" class="nav-link" data-scroll-target="#examples-combining-data-validation-and-formulas"><span class="header-section-number">10.5</span> Examples combining data validation and formulas</a>
   <ul class="collapse">
 <li><a href="#example-1-hyperlink-to-selected-value" id="toc-example-1-hyperlink-to-selected-value" class="nav-link" data-scroll-target="#example-1-hyperlink-to-selected-value"><span class="header-section-number">10.5.1</span> Example 1: hyperlink to selected value</a></li>
-  <li><a href="#example-2-create-hyperlink-to-github" id="toc-example-2-create-hyperlink-to-github" class="nav-link" data-scroll-target="#example-2-create-hyperlink-to-github"><span class="header-section-number">10.5.2</span> Example 2: create hyperlink to github</a></li>
+  <li><a href="#example-2-create-hyperlink-to-github" id="toc-example-2-create-hyperlink-to-github" class="nav-link" data-scroll-target="#example-2-create-hyperlink-to-github"><span class="header-section-number">10.5.2</span> Example 2: create hyperlink to GitHub</a></li>
   </ul>
 </li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JanMarvin/ox2-book/edit/main/chapters/openxlsx2_data_validation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JanMarvin/openxlsx2/issues" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -474,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>Contrary to R objects like vectors or data frames, spreadsheets can contain various types of data in any type of order. A string followed by a date and a formula is not uncommon in spreadsheets. Thankfully even spreadsheets provide a tool to validate some input. This is called data validation. A tool that enhances data integrity and accuracy. By setting specific criteria and constraints for data entry, users can ensure that the data entered into cells meets predefined standards and rules. These rules apply to cells that expect data entry as well as cells that already contain data. Using data validation can help to prevent errors, maintain consistency, and streamline data even in a flexible environment such as a spreadsheet. Key aspects of data validation include creating drop-down lists for easy selection, applying date and number constraints to ensure appropriate data ranges, and using custom formulas to enforce complex validation rules. Understanding and implementing data validation can protect the user from otherwise hard to spot mistakes.</p>
+</header><p>Unlike R objects such as vectors or data frames, spreadsheets can contain various types of data in any order. A string followed by a date and a formula is not uncommon in spreadsheets. Thankfully, even spreadsheets provide a tool to validate some input. This is called data validation, a tool that enhances data integrity and accuracy. By setting specific criteria and constraints for data entry, users can ensure that the data entered into cells meets predefined standards and rules. These rules apply to cells that expect data entry as well as cells that already contain data. Using data validation can help to prevent errors, maintain consistency, and streamline data entry even in a flexible environment such as a spreadsheet. Key aspects of data validation include creating drop-down lists for easy selection, applying date and number constraints to ensure appropriate data ranges, and using custom formulas to enforce complex validation rules. Understanding and implementing data validation can protect the user from otherwise hard-to-spot mistakes.</p>
 <p>We begin with a small dataset that we want to test with data validation.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -484,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="checking-numeric-ranges-and-text-lengths" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="checking-numeric-ranges-and-text-lengths">
 <span class="header-section-number">10.1</span> Checking numeric ranges and text lengths</h2>
-<p>In the next two code snippets we are going to check for a specific <code>type</code> of data, if a condition defined by <code>operator</code> is met for a selection or range of <code>values</code>. We construct a workbook that will be filled with four sheets of data tables and data validation for the workbook.</p>
+<p>In the next two code snippets, we are going to check whether data of a specific <code>type</code> meets a condition defined by <code>operator</code> for a selection or range of <code>values</code>. We construct a workbook that will be filled with four sheets of data tables and data validation for the workbook.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/openxlsx2/">openxlsx2</a></span><span class="op">)</span></span>
 <span></span>
@@ -500,7 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>                      operator <span class="op">=</span> <span class="st">"between"</span>, value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>In the screenshot below, the green flag in the top left corner indicates a warning thrown by the data validation rule implemented.</p>
+<p>In the screenshot below, the green flag in the top-left corner indicates a warning thrown by the data validation rule implemented.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -511,7 +511,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="date-and-time-cell-validation" class="level2" data-number="10.2"><h2 data-number="10.2" class="anchored" data-anchor-id="date-and-time-cell-validation">
 <span class="header-section-number">10.2</span> Date and Time cell validation</h2>
-<p>In the code below we use a new data operator <code>greaterThanOrEqual</code>, all operators can be found in the documentation for <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code>. Here we add checks for a specific date and a range of timestamps that are allowed.</p>
+<p>In the code below, we use a new data operator, <code>greaterThanOrEqual</code>. All operators can be found in the documentation for <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code>. Here we add checks for a specific date and a range of timestamps that are allowed.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span><span class="op">$</span></span>
 <span>  <span class="fu">add_worksheet</span><span class="op">(</span><span class="st">"Sheet 2"</span><span class="op">)</span><span class="op">$</span></span>
@@ -526,7 +526,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>                      operator <span class="op">=</span> <span class="st">"between"</span>, value <span class="op">=</span> <span class="va">df</span><span class="op">$</span><span class="va">t</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">8</span><span class="op">)</span><span class="op">]</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>There are many warnings in here too.</p>
+<p>There are many warnings here too.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -537,7 +537,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="validate-list-validate-inputs-on-one-sheet-with-another" class="level2" data-number="10.3"><h2 data-number="10.3" class="anchored" data-anchor-id="validate-list-validate-inputs-on-one-sheet-with-another">
 <span class="header-section-number">10.3</span> validate list: validate inputs on one sheet with another</h2>
-<p>In the code below we create a sample list from the <code>iris</code> dataset on <code>Sheet 4</code> and reference this a list options for column <code>A</code> on <code>Sheet 3</code>. Our references do not have to be from the same dataset, it can be anything else. This helps, if you do not want to store the values in the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code> step and or want to be able to quickly adjust the possible values.</p>
+<p>In the code below, we create a sample list from the <code>iris</code> dataset on <code>Sheet 4</code> and reference this as the list of options for column <code>A</code> on <code>Sheet 3</code>. Our references do not have to be from the same dataset. This helps if you do not want to store the values in the <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code> step or want to be able to quickly adjust the possible values.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span><span class="op">$</span></span>
 <span>  <span class="fu">add_worksheet</span><span class="op">(</span><span class="st">"Sheet 3"</span><span class="op">)</span><span class="op">$</span></span>
@@ -547,7 +547,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">add_data_validation</span><span class="op">(</span><span class="st">"Sheet 3"</span>, dims <span class="op">=</span> <span class="st">"A2:A31"</span>, type <span class="op">=</span> <span class="st">"list"</span>,</span>
 <span>                      value <span class="op">=</span> <span class="st">"'Sheet 4'!$A$1:$A$10"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Below is the drop down list and the input used to populate it.</p>
+<p>Below is the drop-down list and the input used to populate it.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -564,7 +564,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="validate-list-validate-inputs-with-values" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="validate-list-validate-inputs-with-values">
 <span class="header-section-number">10.4</span> validate list: validate inputs with values</h2>
-<p>In the code below we create drop down lists for values directly passed to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code>. In the upper cell range options <code>"O1"</code> and <code>"O2"</code> are available, in the lower cell range <code>"O2"</code> and <code>"O3"</code>. Using values directly is helpful if there are only a few values and it is not required to provide a list of values on a spreadsheet.</p>
+<p>In the code below, we create drop-down lists for values directly passed to <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_validation.html">wb_add_data_validation()</a></code>. In the upper cell range, options <code>"O1"</code> and <code>"O2"</code> are available; in the lower cell range, <code>"O2"</code> and <code>"O3"</code>. Using values directly is helpful if there are only a few values and there is no need to provide a list of values on a spreadsheet.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span>  <span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>    <span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="va">iris</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">30</span>, <span class="op">]</span><span class="op">)</span><span class="op">$</span></span>
@@ -594,7 +594,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    <span class="fu">add_formula</span><span class="op">(</span>dims <span class="op">=</span> <span class="st">"B2"</span>, x <span class="op">=</span> <span class="va">formula_new</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="example-2-create-hyperlink-to-github" class="level3" data-number="10.5.2"><h3 data-number="10.5.2" class="anchored" data-anchor-id="example-2-create-hyperlink-to-github">
-<span class="header-section-number">10.5.2</span> Example 2: create hyperlink to github</h3>
+<span class="header-section-number">10.5.2</span> Example 2: create hyperlink to GitHub</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span>  <span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>    <span class="fu">add_worksheet</span><span class="op">(</span><span class="st">"Tab_1"</span>, zoom <span class="op">=</span> <span class="fl">80</span>, gridLines <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span></span>

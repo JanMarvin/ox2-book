@@ -445,14 +445,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
 <li><a href="#simple-formulas" id="toc-simple-formulas" class="nav-link active" data-scroll-target="#simple-formulas"><span class="header-section-number">8.1</span> Simple formulas</a></li>
   <li><a href="#array-formulas" id="toc-array-formulas" class="nav-link" data-scroll-target="#array-formulas"><span class="header-section-number">8.2</span> Array formulas</a></li>
-  <li><a href="#cells-metadata-cm-formulas" id="toc-cells-metadata-cm-formulas" class="nav-link" data-scroll-target="#cells-metadata-cm-formulas"><span class="header-section-number">8.3</span> cells metadata (cm) formulas</a></li>
+  <li><a href="#cell-metadata-cm-formulas" id="toc-cell-metadata-cm-formulas" class="nav-link" data-scroll-target="#cell-metadata-cm-formulas"><span class="header-section-number">8.3</span> Cell metadata (cm) formulas</a></li>
   <li><a href="#array-formulas-creating-multiple-fields" id="toc-array-formulas-creating-multiple-fields" class="nav-link" data-scroll-target="#array-formulas-creating-multiple-fields"><span class="header-section-number">8.4</span> Array formulas creating multiple fields</a></li>
   <li><a href="#modern-spreadsheet-functions" id="toc-modern-spreadsheet-functions" class="nav-link" data-scroll-target="#modern-spreadsheet-functions"><span class="header-section-number">8.5</span> Modern spreadsheet functions</a></li>
   <li><a href="#shared-formulas" id="toc-shared-formulas" class="nav-link" data-scroll-target="#shared-formulas"><span class="header-section-number">8.6</span> Shared formulas</a></li>
   <li><a href="#cell-error-handling" id="toc-cell-error-handling" class="nav-link" data-scroll-target="#cell-error-handling"><span class="header-section-number">8.7</span> Cell error handling</a></li>
   <li><a href="#datatable-formulasopenxlsx2_formulas_manual-1" id="toc-datatable-formulasopenxlsx2_formulas_manual-1" class="nav-link" data-scroll-target="#datatable-formulasopenxlsx2_formulas_manual-1"><span class="header-section-number">8.8</span> <code>dataTable</code> formulas</a></li>
-  <li><a href="#example-third-party-helper" id="toc-example-third-party-helper" class="nav-link" data-scroll-target="#example-third-party-helper"><span class="header-section-number">8.9</span> Example: Third party helper</a></li>
-  <li><a href="#example-whatever-i-try-my-formula-wont-work-what-to-do" id="toc-example-whatever-i-try-my-formula-wont-work-what-to-do" class="nav-link" data-scroll-target="#example-whatever-i-try-my-formula-wont-work-what-to-do"><span class="header-section-number">8.10</span> Example: Whatever I try, my formula wont work, what to do?</a></li>
+  <li><a href="#example-third-party-helper" id="toc-example-third-party-helper" class="nav-link" data-scroll-target="#example-third-party-helper"><span class="header-section-number">8.9</span> Example: Third-party helper</a></li>
+  <li><a href="#example-whatever-i-try-my-formula-wont-work.-what-should-i-do" id="toc-example-whatever-i-try-my-formula-wont-work.-what-should-i-do" class="nav-link" data-scroll-target="#example-whatever-i-try-my-formula-wont-work.-what-should-i-do"><span class="header-section-number">8.10</span> Example: Whatever I try, my formula won’t work. What should I do?</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/JanMarvin/ox2-book/edit/main/chapters/openxlsx2_formulas_manual.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/JanMarvin/openxlsx2/issues" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
@@ -473,8 +473,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>Below you find various examples how to create formulas with <code>openxlsx2</code>. Though, before we start with the examples, let us begin with a word of warning. Please be aware, while it is possible to create all these formulas, they are not evaluated unless they are opened in spreadsheet software. Even worse, if there are cells containing the result of some formula, it can not be trusted unless the formula is evaluated in spreadsheet software.</p>
-<p>This can be shown in a simple example: We have a spreadsheet with a formula <code>A1 + B1</code>. This formula was evaluated with spreadsheet software as <code>A1 + B1 = 2</code>. Therefore if we read the cell, we see the value 2. Lets recreate this output in <code>openxlsx2</code></p>
+</header><p>Below are various examples of how to create formulas with <code>openxlsx2</code>. Before we start with the examples, let us begin with a word of warning. Please be aware that, while it is possible to create all these formulas, they are not evaluated unless they are opened in spreadsheet software. Even worse, if cells contain the results of formulas, those results cannot be trusted unless the formula is evaluated in spreadsheet software.</p>
+<p>This can be shown in a simple example: We have a spreadsheet with a formula <code>A1 + B1</code>. This formula was evaluated with spreadsheet software as <code>A1 + B1 = 2</code>. Therefore, if we read the cell, we see the value 2. Let’s recreate this output in <code>openxlsx2</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://janmarvin.github.io/openxlsx2/">openxlsx2</a></span><span class="op">)</span></span>
 <span></span>
@@ -489,7 +489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;   A B C</span></span>
 <span><span class="co">#&gt; 1 1 1 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now, lets assume we modify the data in cell <code>A1</code>.</p>
+<p>Now, let’s assume we modify the data in cell <code>A1</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span><span class="op">$</span><span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span></span>
@@ -498,40 +498,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;   A B C</span></span>
 <span><span class="co">#&gt; 1 2 1 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>What happened? Even though we see cells <code>A1</code> and <code>B1</code> show a value of <code>2</code> and <code>1</code> our formula in <code>C1</code> was not updated. It still shows a value of <code>2</code>. This is because <code>openxlsx2</code> does not evaluate formulas and workbooks on a more general scale. In the openxml style the cell looks something like this:</p>
+<p>What happened? Even though cells <code>A1</code> and <code>B1</code> show values of <code>2</code> and <code>1</code>, our formula in <code>C1</code> was not updated. It still shows a value of <code>2</code>. This is because <code>openxlsx2</code> does not evaluate formulas or, more generally, workbooks. In the openxml format, the cell looks something like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">c</span> <span class="ot">r=</span><span class="st">"C1"</span>&gt;</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">f</span>&gt;A1 + B1&lt;/<span class="kw">f</span>&gt;</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">v</span>&gt;2&lt;/<span class="kw">v</span>&gt;</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">c</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>And when we read from this cell, we always return the value of <code>v</code>. In this case it is obvious, but still wrong and it is a good idea to check if underlying fields contain formulas.</p>
+<p>And when we read from this cell, we always return the value of <code>v</code>. In this case, the result is obviously wrong, and it is a good idea to check if underlying fields contain formulas.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_to_df.html">wb_to_df</a></span><span class="op">(</span><span class="va">wb</span>, col_names <span class="op">=</span> <span class="cn">FALSE</span>, show_formula <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   A B       C</span></span>
 <span><span class="co">#&gt; 1 2 1 A1 + B1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If <code>openxlsx2</code> writes formulas, as shown in the examples below, the fields will be entirely blank. These fields will only be evaluated and filled, once the output file is opened in spreadsheet software.</p>
-<p>The only way to avoid surprises is to be aware of this all the time and similar, checking for similar things all the time.</p>
+<p>If <code>openxlsx2</code> writes formulas, as shown in the examples below, the fields will be entirely blank. These fields will only be evaluated and filled once the output file is opened in spreadsheet software.</p>
+<p>To avoid surprises, always check whether cells contain formulas and whether their cached results are up to date.</p>
 <section id="simple-formulas" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="simple-formulas">
 <span class="header-section-number">8.1</span> Simple formulas</h2>
-<p>Generally speaking it is possible to use all valid formulas allowed in spreadsheet software. This can be functions, arithmetic operators or a mix of both. It’s possible to create functions for all by spreadsheet software supported functions, including custom vml ones (though this requires a workbook that was loaded with the required macros).</p>
+<p>Generally speaking, it is possible to use all valid formulas allowed in spreadsheet software. These can be functions, arithmetic operators or a mix of both. It’s possible to create formulas using all functions supported by spreadsheet software, including custom vml ones (though this requires a workbook that was loaded with the required macros).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_formula</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"SUM(A2, B2)"</span>, dims <span class="op">=</span> <span class="st">"D2"</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_formula</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"A2 + B2"</span>, dims <span class="op">=</span> <span class="st">"D3"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If a function that normally works in spreadsheet software does not behave as expected when written using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_formula.html">wb_add_formula()</a></code>, e.g., if spurious <code>@</code> symbols appear in the formula, it is likely that the formula is either an array formula or requires a future function prefix. In modern spreadsheet software, it is no longer straightforward to detect whether a formula is an array formula, since this hidden in cell metadata (cm). Therefore, a formula like <code>SUM(1+(A1:A2))</code> will not be displayed as <code>{SUM(1+(A1:A2))}</code>.</p>
+<p>If a function that normally works in spreadsheet software does not behave as expected when written using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_formula.html">wb_add_formula()</a></code>, e.g., if spurious <code>@</code> symbols appear in the formula, it is likely that the formula is either an array formula or requires a future function prefix. In modern spreadsheet software, it is no longer straightforward to detect whether a formula is an array formula, since this is hidden in cell metadata (cm). Therefore, a formula like <code>SUM(1+(A1:A2))</code> will not be displayed as <code>{SUM(1+(A1:A2))}</code>.</p>
 </section><section id="array-formulas" class="level2" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="array-formulas">
 <span class="header-section-number">8.2</span> Array formulas</h2>
-<p>Array formulas in openxml spreadsheets allow performing multiple calculations on a data vector or ‘array’ instead of a single cell. An array is similar to a vector in R. Unlike regular formulas that operate on a single value, array formulas can process multiple values simultaneously. An important distinction is that that you need array formulas, whenever the formula evaluates an array, even if the output creates only a single cell. So something like this <code>SUM(ABS(A2:A11))</code> would require an array formula, because the <code>SUM()</code> function is called on a function that returns an array <code>ABS(A2:A11)</code>. If the previous formula in written as basic formula, spreadsheet software is likely to mess it up and tries to insert <code>@</code> characters in the formula.</p>
+<p>Array formulas in openxml spreadsheets allow you to perform multiple calculations on a data vector or ‘array’ instead of a single cell. An array is similar to a vector in R. Unlike regular formulas that operate on a single value, array formulas can process multiple values simultaneously. An important distinction is that you need array formulas whenever the formula evaluates an array, even if the output creates only a single cell. So something like this <code>SUM(ABS(A2:A11))</code> would require an array formula, because the <code>SUM()</code> function is called on the result of a function that returns an array, <code>ABS(A2:A11)</code>. If the previous formula is written as a basic formula, spreadsheet software is likely to mess it up and try to insert <code>@</code> characters in the formula.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_formula</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"A2:A7 * B2:B7"</span>, dims <span class="op">=</span> <span class="st">"C2:C7"</span>, array <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="cells-metadata-cm-formulas" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="cells-metadata-cm-formulas">
-<span class="header-section-number">8.3</span> cells metadata (cm) formulas</h2>
-<p>Similar to array formulas, these cell metadata (cm) formulas hide to the user that they are array formulas. Using these is implemented in <code>openxlsx2</code> &gt; 0.6.1:</p>
+</section><section id="cell-metadata-cm-formulas" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="cell-metadata-cm-formulas">
+<span class="header-section-number">8.3</span> Cell metadata (cm) formulas</h2>
+<p>Similar to array formulas, these formulas use cell metadata (cm) to hide the fact that they are array formulas from the user. Support for these was implemented in <code>openxlsx2</code> &gt; 0.6.1:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span>
@@ -539,7 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="array-formulas-creating-multiple-fields" class="level2" data-number="8.4"><h2 data-number="8.4" class="anchored" data-anchor-id="array-formulas-creating-multiple-fields">
 <span class="header-section-number">8.4</span> Array formulas creating multiple fields</h2>
-<p>In the example below we want to use <code>MMULT()</code> which creates a matrix multiplication. This requires us to write an array formula and to specify the region where the output will be written to.</p>
+<p>In the example below we want to use <code>MMULT()</code> which performs matrix multiplication. This requires us to write an array formula and to specify the region where the output will be written.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">m1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">7</span><span class="op">:</span><span class="fl">12</span>, nrow <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
@@ -550,7 +550,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">add_formula</span><span class="op">(</span>x <span class="op">=</span> <span class="st">"MMULT(A2:B4, D2:F3)"</span>, dims <span class="op">=</span> <span class="st">"H2:J4"</span>, array <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co"># wb$open()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Similar a the coefficients of a linear regression</p>
+<p>Similarly, we can calculate the coefficients of a linear regression.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># we expect to find this in D1:E1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -563,7 +563,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="modern-spreadsheet-functions" class="level2" data-number="8.5"><h2 data-number="8.5" class="anchored" data-anchor-id="modern-spreadsheet-functions">
 <span class="header-section-number">8.5</span> Modern spreadsheet functions</h2>
-<p>Spreadsheet functions are constantly evolving and similarly extended. Several formulas introduced in the MS365 Excel versions require <code>_xlfn.</code> as prefix for the function name. Such formulas will only be evaluated with compatible spreadsheet software. In case of doubt, see <a href="https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188">Excel functions (alphabetical)</a> for a list of all functions and an indicator for the software version in which they were introduced.</p>
+<p>Spreadsheet functions are constantly evolving and being extended. Several formulas introduced in the MS365 Excel versions require <code>_xlfn.</code> as a prefix for the function name. Such formulas will only be evaluated with compatible spreadsheet software. In case of doubt, see <a href="https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188">Excel functions (alphabetical)</a> for a list of all functions and an indicator for the software version in which they were introduced.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_data</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cars</span><span class="op">)</span><span class="op">$</span></span>
@@ -574,7 +574,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    cm <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>For lambda functions you might need additional parameter prefixes: <code>_xlpm.</code>. Below the code for <code>=MAKEARRAY(3,3,LAMBDA(r,c,r*c))</code>.</p>
+<p>For lambda functions, you might need additional parameter prefixes: <code>_xlpm.</code>. Below is the code for <code>=MAKEARRAY(3,3,LAMBDA(r,c,r*c))</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span><span class="op">$</span><span class="fu">add_formula</span><span class="op">(</span></span>
 <span>  dims <span class="op">=</span> <span class="st">"G2"</span>,</span>
@@ -582,10 +582,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  cm <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>There is a helper package to support modern spreadsheet formulas called <code>spaghetti</code> see <a href="openxlsx2_extending.html#sec-spaghetti" class="quarto-xref"><span>Section 15.6</span></a>.</p>
+<p>There is a helper package to support modern spreadsheet formulas called <code>spaghetti</code>; see <a href="openxlsx2_extending.html#sec-spaghetti" class="quarto-xref"><span>Section 15.6</span></a>.</p>
 </section><section id="shared-formulas" class="level2" data-number="8.6"><h2 data-number="8.6" class="anchored" data-anchor-id="shared-formulas">
 <span class="header-section-number">8.6</span> Shared formulas</h2>
-<p>A neat feature in spreadsheet software is that you can drag cells around to fill cells with content of other cells. Whenever you are dragging a cell containing a formula, this formula will be extended onto other cell regions. This is called a shared formula. In <code>openxlsx2</code> you can use shared formulas starting with release <code>1.9</code>.</p>
+<p>A neat feature in spreadsheet software is that you can drag cells around to fill cells with content of other cells. When you drag a cell containing a formula, the formula is extended to other cells. This is called a shared formula. In <code>openxlsx2</code> you can use shared formulas starting with release <code>1.9</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
@@ -606,7 +606,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="cell-error-handling" class="level2" data-number="8.7"><h2 data-number="8.7" class="anchored" data-anchor-id="cell-error-handling">
 <span class="header-section-number">8.7</span> Cell error handling</h2>
-<p>Spreadsheet users will be familiar with various errors thrown once formulas are used. These are not always useful in spreadsheet software and can be removed using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_ignore_error.html">wb_add_ignore_error()</a></code>. This function allows to fine tune the errors that are returned per cell.</p>
+<p>Spreadsheet users will be familiar with various errors thrown once formulas are used. These are not always useful in spreadsheet software and can be removed using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_ignore_error.html">wb_add_ignore_error()</a></code>. This function allows you to fine-tune the errors that are returned per cell.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="fu">add_worksheet</span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
 <span>  <span class="fu">add_data</span><span class="op">(</span>dims <span class="op">=</span> <span class="st">"B1"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span>, colNames <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span></span>
@@ -650,8 +650,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Given a basic table like the above, a similarly basic formula for <code>total_sales</code> would be <code>= A2 * C2</code> with the row value changing at each row.</p>
-<p>An implementation for this formula using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_formula.html">wb_add_formula()</a></code> would look this (taken from current documentation) lets say we’ve read in the data and assigned it to the table <code>company_sales</code></p>
+<p>Given a basic table like the above, a similarly basic formula for <code>total_sales</code> would be <code>= A2 * C2</code> with the row number changing for each row.</p>
+<p>An implementation for this formula using <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_formula.html">wb_add_formula()</a></code> would look like this (taken from the current documentation). Let’s say we’ve read the data and assigned it to the table <code>company_sales</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## creating example data</span></span>
 <span><span class="va">company_sales</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -673,14 +673,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">add_data_table</span><span class="op">(</span>x <span class="op">=</span> <span class="va">company_sales</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then we create the workbook, worksheet, and use <code><a href="https://janmarvin.github.io/openxlsx2/reference/wb_add_data_table.html">wb_add_data_table()</a></code>.</p>
-<p>One of the advantages of the openxml <code>dataTable</code> syntax is that we don’t have to specify row numbers or columns as letters. The table also grows dynamically, adding new rows as new data is appended and extending formulas to the new rows. These <code>dataTable</code> have named columns that we can use instead of letters. When writing the formulas within the <code>dataTable</code> we would use the following syntax <code>[@[column_name]]</code> to reference the current row. So the <code>total_sales</code> formula written in openxml in <code>dataTable</code> would look like this; <code>=[@[sales_price]] * [@[sales_quantity]]</code></p>
-<p>If we are writing the formula outside of the <code>dataTable</code> we have to reference the table name. In this case lets say the table name is ‘daily_sales’ <code>=daily_sales[@[sales_price]] * daily_sales[@[sales_quantity]]</code></p>
-<p>However, if we were to pass this as the text for the formula to be written it would cause an error because the syntax that openxml requires for selecting the current row is different.</p>
-<p>In openxml the <code>dataTable</code> formula looks like this:</p>
+<p>One of the advantages of the openxml <code>dataTable</code> syntax is that we don’t have to specify row numbers or columns as letters. The table also grows dynamically, adding new rows as new data is appended and extending formulas to the new rows. These <code>dataTable</code> objects have named columns that we can use instead of letters. When writing the formulas within the <code>dataTable</code> we would use the following syntax <code>[@[column_name]]</code> to reference the current row. So the <code>total_sales</code> formula written in openxml in <code>dataTable</code> would look like this: <code>=[@[sales_price]] * [@[sales_quantity]]</code></p>
+<p>If we are writing the formula outside of the <code>dataTable</code>, we have to reference the table name. In this case, let’s say the table name is ‘daily_sales’: <code>=daily_sales[@[sales_price]] * daily_sales[@[sales_quantity]]</code></p>
+<p>However, if we were to pass this as the text for the formula to be written, it would cause an error because the syntax that openxml requires for selecting the current row is different.</p>
+<p>In openxml, the <code>dataTable</code> formula looks like this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">calculatedColumnFormula</span>&gt;</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  daily_sales[[#This Row],[sales_price]]*daily_sales[[#ThisRow],[sales_quantity]]</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">calculatedColumnFormula</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Now we can see that openxml replaces <code>[@[sales_price]]</code> with <code>daily_sales[[#This Row],[sales_price]]</code> We must then use this syntax when writing formulas for <code>dataTable</code></p>
+<p>Now we can see that openxml replaces <code>[@[sales_price]]</code> with <code>daily_sales[[#This Row],[sales_price]]</code>. We must then use this syntax when writing formulas for <code>dataTable</code> objects.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co">## Because we want the `dataTable` formula to propagate down the entire column</span></span>
 <span><span class="co">## of the data we can assign the formula by itself to any column and allow that</span></span>
@@ -721,7 +721,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    table_name  <span class="op">=</span> <span class="st">"daily_sales"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>And if we open the workbook to view the table we created we can see that the formula has worked.</p>
+<p>If we open the workbook to view the table we created, we can see that the formula has worked.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -851,7 +851,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>For completion, the formula as we wrote it appears as;</p>
+<p>For completeness, the formulas as we wrote them appear as follows:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 24%">
@@ -931,7 +931,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co"># wb$open()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="example-third-party-helper" class="level2" data-number="8.9"><h2 data-number="8.9" class="anchored" data-anchor-id="example-third-party-helper">
-<span class="header-section-number">8.9</span> Example: Third party helper</h2>
+<span class="header-section-number">8.9</span> Example: Third-party helper</h2>
 <p>A helper for debugging spreadsheet formulas is <code><a href="https://nacnudus.github.io/tidyxl/reference/xlex.html">tidyxl::xlex()</a></code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">wb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://janmarvin.github.io/openxlsx2/reference/wb_workbook.html">wb_workbook</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span></span>
@@ -969,8 +969,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;     °-- FALSE       bool</span></span>
 <span><span class="co">#&gt; °-- )               fun_close</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section><section id="example-whatever-i-try-my-formula-wont-work-what-to-do" class="level2" data-number="8.10"><h2 data-number="8.10" class="anchored" data-anchor-id="example-whatever-i-try-my-formula-wont-work-what-to-do">
-<span class="header-section-number">8.10</span> Example: Whatever I try, my formula wont work, what to do?</h2>
+</section><section id="example-whatever-i-try-my-formula-wont-work.-what-should-i-do" class="level2" data-number="8.10"><h2 data-number="8.10" class="anchored" data-anchor-id="example-whatever-i-try-my-formula-wont-work.-what-should-i-do">
+<span class="header-section-number">8.10</span> Example: Whatever I try, my formula won’t work. What should I do?</h2>
 <p>Sometimes a formula doesn’t behave as expected. You may notice unexpected “@” symbols appearing when you type it, or the formula simply looks wrong. What can you do? The easiest approach is to enter the formula directly into a spreadsheet, verify that it works, save the file, and then load it using <code>wb_to_df(show_formula = TRUE, ...)</code> as shown earlier.</p>
 <p>For a deeper look, you can load the workbook with <code>wb &lt;- wb_load(...)</code>. Once loaded, you can inspect the internal <code>cc</code> data frame, which contains all cell information. If your workbook has only one worksheet, the code below allows you to examine exactly how the formula is represented in the file and how you might reconstruct it if needed.</p>
 <div class="cell">
@@ -989,7 +989,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
 <ol>
-<li id="fn1"><p>this example was originally provided by @zykezero for <code>openxlsx</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>This example was originally provided by @zykezero for <code>openxlsx</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
