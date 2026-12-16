@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-Contrary to `R`, spreadsheets do not require identical data types. While in `R` a column always consists of a unique type (the base types supported by `openxlsx2` are `character`, `integer`, `numeric`, `Date`, and `POSIXct`/`POSIXlt`), spreadsheets might consist of arbitrary mixes of data types. E.g. it is not uncommon, to have tables consisting of multiple rows. In addition some spreadsheet software has issues identifying certain date types and a well known issue of spreadsheets is the number stored as text error. Below we will describe ways to write data with `openxlsx2` and how to handle the most common types characters and numerics. Though in addition `openxlsx2` also supports dates, date formats and makes use of the `hms` date class.
+Unlike `R`, spreadsheets do not require identical data types. While in `R` a column always consists of a single type (the base types supported by `openxlsx2` are `character`, `integer`, `numeric`, `Date`, and `POSIXct`/`POSIXlt`), spreadsheets might consist of arbitrary mixes of data types. For example, cells in the same column can contain different types of data. In addition, some spreadsheet software has issues identifying certain date types, and another well-known issue is the number-stored-as-text error. Below, we will describe ways to write data with `openxlsx2` and how to handle the most common types, character and numeric. In addition, `openxlsx2` also supports dates, date formats and makes use of the `hms` date class.
 
 ```{r}
 library(openxlsx2)
@@ -21,7 +21,7 @@ wb <- wb_workbook()
 
 ## Default numeric data frame
 
-Using a few rows of the `cars` data frame we show how to write numerics. The strings are left aligned and the numbers right aligned.
+Using a few rows of the `cars` data frame, we show how to write numerics. The strings are left-aligned and the numbers are right-aligned.
 
 ```{r}
 # default data frame
@@ -38,7 +38,7 @@ wb$add_worksheet("dat")$add_data(x = dat)
 
 ## Writing missing values
 
-Writing missing values to a spreadsheet (`NA`, `NA_character_`, `NA_integer_`, and `NA_real_`) results in the missing value to appear as the `#N/A` expression in spreadsheet software. Still there are multiple ways to create missing values, below are the three common solutions. If the default is unwanted `na = NULL`, creates a blank cell and `na = "N/A"` creates a character string `"N/A"`. There is a subtle difference between `na = NULL` and `na = ""`. The latter creates a string `""` whereas the former leaves the cell mostly untouched, aka there is no cell type attached to it. Unless some form of styling is attached to such a cell, it will be omitted when saving the file as `xlsx`. This reduces the file size of these sparse matrices significantly, because only cells that contain some kind of information will be written to the output.
+Writing missing values to a spreadsheet (`NA`, `NA_character_`, `NA_integer_`, and `NA_real_`) causes the missing value to appear as the `#N/A` expression in spreadsheet software. There are several ways to represent missing values; below are three common solutions. If the default is unwanted, `na = NULL` creates a blank cell and `na = "N/A"` creates a character string `"N/A"`. There is a subtle difference between `na = NULL` and `na = ""`. The latter creates a string `""` whereas the former leaves the cell mostly untouched, that is, no cell type is attached to it. Unless some form of styling is attached to such a cell, it will be omitted when saving the file as `xlsx`. This reduces the file size of these sparse matrices significantly, because only cells that contain some kind of information will be written to the output.
 
 ```{r}
 # example matrix
@@ -64,7 +64,7 @@ knitr::include_graphics("../img/na_strings.png")
 
 ## Writing vectors
 
-When writing vectors, the default direction is vertically. But this can be changed. It is possible to write vectors horizontally, if this is indicated via `dims`. In addition it is possible to `enforce` non-consecutive dimensions.
+When writing vectors, the default direction is vertical. But this can be changed. It is possible to write vectors horizontally if this is indicated via `dims`. In addition, it is possible to `enforce` non-consecutive dimensions.
 
 ```{r}
 wb$add_worksheet("vectors")
@@ -79,9 +79,9 @@ wb$add_data(x = 1:4, dims = "C2:F2")
 wb$add_data(x = 1:4, dims = "C5,D4,E5,F4", enforce = TRUE)
 ```
 
-## Data frame with multiple row header
+## Data frame with a multi-row header
 
-Now we alter the data frame with a second row adding the column label. Since `R` does not know mixed column types the entire data frame is converted to characters.
+Now we alter the data frame with a second row containing the column label. Since these columns cannot contain mixed atomic types, the entire data frame is converted to character.
 
 ```{r}
 # add subtitle to the data
@@ -97,7 +97,7 @@ str(dat_w_subtitle)
 wb$add_worksheet("dat_w_subtitle")$add_data(x = dat_w_subtitle)
 ```
 
-Now the data is written as strings. Therefore the numbers are not written as `4`, but as `"4"`. In the openxml format characters are treated differently as numbers and are stored as inline strings (`openxlsx2` default) or as shared string. The file loads fine, but now all cells are right aligned and the previous numeric cells are all showing the number stored as text error. Spreadsheet software will treat these cells independently of the data type, so it does not matter other that the error is thrown and that number formats are not applied.
+Now the data is written as strings. Therefore the numbers are not written as `4`, but as `"4"`. In the openxml format, characters are treated differently from numbers and are stored as inline strings (`openxlsx2` default) or as shared strings. The file loads fine, but now all cells are right aligned and the previous numeric cells are all showing the number stored as text error. Spreadsheet software will treat these cells independently of the data type, so it does not matter other than the error being thrown and that number formats are not applied.
 
 Since conversions to character are sometimes not wanted, we provide a way to detect these numbers stored as text and will convert them when the data is written into the workbook.
 
@@ -108,11 +108,11 @@ wb$add_worksheet("string_nums")$add_data(x = dat_w_subtitle)
 options("openxlsx2.string_nums" = NULL)
 ```
 
-This way the data is written as numerics, but still right aligned. This is due to the cell style, otherwise it looks entirely identical to previous attempt. Since this conversion is not generally wanted this option needs to be enabled explicitly. Generally `openxlsx2` assumes that the users are mature and want what they request.
+This way, the data is written as numerics, but still right aligned. This is due to the cell style; otherwise, it looks entirely identical to the previous attempt. Since this conversion is not generally wanted, this option needs to be enabled explicitly. Generally `openxlsx2` assumes that the users are mature and want what they request.
 
 ## How to write multiple header rows?
 
-The better approach to avoid the entire conversion is to write the column headers and the column data separately. The recommended approach to this would be something like this:
+A better approach to avoid the conversion is to write the column headers and the column data separately. The recommended approach to this would be something like this:
 
 ```{r}
 wb$add_worksheet("characters and numbers")$
@@ -149,7 +149,7 @@ unloadNamespace("haven")
 
 ## Hour - Minute - Second
 
-If the `hms` package is loaded `openxlsx2` makes use of this as well. Otherwise the data would be returned as
+If the `hms` package is loaded, `openxlsx2` makes use of this as well. Otherwise the data would be returned as
 
 ```{r}
 set.seed(123)
