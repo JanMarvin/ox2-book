@@ -42,3 +42,11 @@ For many more examples of what `openxlsx2` can do, have a look at the `Show and 
 ## Where to get help
 
 For all things `openxlsx2`, consult our discussion board at <https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a>
+
+## Thanks
+
+This book is the culmination of many people's individual contributions. It starts with the contributors and maintainers of the `openxlsx` team. It was Philipp Schauberger who invited me as a contributor and with whom I discussed the idea of using `pugixml` as the XML library underneath `openxlsx`. Jordan Mark Barbone brought the idea of using `R6` and the wrappers, and has shaped the design of the package in ways I would never have come up with. Later, Olivier Roy hopped on. He guided my hand when we aligned the API on snake case and a consistent set of arguments, and he crafted `wb_dims()` into the powerhouse it is today.
+
+But many other people have joined in over the years. People who opened issues to let us know when something was not working as intended, or when they wanted something improved. Contributors who sent in pull requests of all sizes, from one-liners fixing a typo to complex new logic, like Paul Schmidt, who spent several months helping us improve various corner cases of the package. And there are those who keep the spirit alive, who use the package or tell others about it, in all parts of the world and for all kinds of tasks, who praise it or who shame us (preferably by letting us know and giving us a chance to improve). Without the work of these many volunteers, `openxlsx2` would not be the package we have and use today.
+
+While the writing itself was a more solitary endeavor, I am grateful to James Hayes for proofreading the book as it stood in December 2026. Any errors that remain, or that I have added since, are my own.
