@@ -63,7 +63,7 @@ Sometimes things might feel off. This can be because the openxml files are not u
 wb_to_df(xl, show_formula = TRUE)
 ```
 
-### `dims` - read a specific cell range
+### `dims` - read a specific cell range (dimension)
 
 Sometimes the entire worksheet contains too much data; in such cases, we provide functions to read only a selected dimension range. Such a range consists of either a specific cell like "A1" or a cell range in the notation used in the openxml standard.
 
