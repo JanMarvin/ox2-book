@@ -11,9 +11,9 @@ set.seed(123)
 library(openxlsx2)
 ```
 
-Below you find various examples how to create formulas with `openxlsx2`. Though, before we start with the examples, let us begin with a word of warning. Please be aware, while it is possible to create all these formulas, they are not evaluated unless they are opened in spreadsheet software. Even worse, if there are cells containing the result of some formula, it can not be trusted unless the formula is evaluated in spreadsheet software.
+Below are various examples of how to create formulas with `openxlsx2`. Before we start with the examples, let us begin with a word of warning. Please be aware that, while it is possible to create all these formulas, they are not evaluated unless they are opened in spreadsheet software. Even worse, if cells contain the results of formulas, those results cannot be trusted unless the formula is evaluated in spreadsheet software.
 
-This can be shown in a simple example: We have a spreadsheet with a formula `A1 + B1`. This formula was evaluated with spreadsheet software as `A1 + B1 = 2`. Therefore if we read the cell, we see the value 2. Lets recreate this output in `openxlsx2`
+This can be shown in a simple example: We have a spreadsheet with a formula `A1 + B1`. This formula was evaluated with spreadsheet software as `A1 + B1 = 2`. Therefore, if we read the cell, we see the value 2. Let's recreate this output in `openxlsx2`.
 
 ```{r}
 library(openxlsx2)
@@ -28,7 +28,7 @@ wb$worksheets[[1]]$sheet_data$cc$v[3] <- 2
 wb_to_df(wb, col_names = FALSE)
 ```
 
-Now, lets assume we modify the data in cell `A1`.
+Now, let's assume we modify the data in cell `A1`.
 
 ```{r}
 wb$add_data(x = 2)
@@ -37,7 +37,7 @@ wb$add_data(x = 2)
 wb_to_df(wb, col_names = FALSE)
 ```
 
-What happened? Even though we see cells `A1` and `B1` show a value of `2` and `1` our formula in `C1` was not updated. It still shows a value of `2`. This is because `openxlsx2` does not evaluate formulas and workbooks on a more general scale. In the openxml style the cell looks something like this:
+What happened? Even though cells `A1` and `B1` show values of `2` and `1`, our formula in `C1` was not updated. It still shows a value of `2`. This is because `openxlsx2` does not evaluate formulas or, more generally, workbooks. In the openxml format, the cell looks something like this:
 
 ```XML
 <c r="C1">
@@ -46,19 +46,19 @@ What happened? Even though we see cells `A1` and `B1` show a value of `2` and `1
 </c>
 ```
 
-And when we read from this cell, we always return the value of `v`. In this case it is obvious, but still wrong and it is a good idea to check if underlying fields contain formulas.
+And when we read from this cell, we always return the value of `v`. In this case, the result is obviously wrong, and it is a good idea to check if underlying fields contain formulas.
 
 ```{r}
 wb_to_df(wb, col_names = FALSE, show_formula = TRUE)
 ```
 
-If `openxlsx2` writes formulas, as shown in the examples below, the fields will be entirely blank. These fields will only be evaluated and filled, once the output file is opened in spreadsheet software.
+If `openxlsx2` writes formulas, as shown in the examples below, the fields will be entirely blank. These fields will only be evaluated and filled once the output file is opened in spreadsheet software.
 
-The only way to avoid surprises is to be aware of this all the time and similar, checking for similar things all the time.
+To avoid surprises, always check whether cells contain formulas and whether their cached results are up to date.
 
 ## Simple formulas
 
-Generally speaking it is possible to use all valid formulas allowed in spreadsheet software. This can be functions, arithmetic operators or a mix of both. It's possible to create functions for all by spreadsheet software supported functions, including custom vml ones (though this requires a workbook that was loaded with the required macros).
+Generally speaking, it is possible to use all valid formulas allowed in spreadsheet software. These can be functions, arithmetic operators or a mix of both. It's possible to create formulas using all functions supported by spreadsheet software, including custom vml ones (though this requires a workbook that was loaded with the required macros).
 
 ```{r}
 wb <- wb_workbook()$add_worksheet()$
@@ -67,11 +67,11 @@ wb <- wb_workbook()$add_worksheet()$
   add_formula(x = "A2 + B2", dims = "D3")
 ```
 
-If a function that normally works in spreadsheet software does not behave as expected when written using `wb_add_formula()`, e.g., if spurious `@` symbols appear in the formula, it is likely that the formula is either an array formula or requires a future function prefix. In modern spreadsheet software, it is no longer straightforward to detect whether a formula is an array formula, since this hidden in cell metadata (cm). Therefore, a formula like `SUM(1+(A1:A2))` will not be displayed as `{SUM(1+(A1:A2))}`.
+If a function that normally works in spreadsheet software does not behave as expected when written using `wb_add_formula()`, e.g., if spurious `@` symbols appear in the formula, it is likely that the formula is either an array formula or requires a future function prefix. In modern spreadsheet software, it is no longer straightforward to detect whether a formula is an array formula, since this is hidden in cell metadata (cm). Therefore, a formula like `SUM(1+(A1:A2))` will not be displayed as `{SUM(1+(A1:A2))}`.
 
 ## Array formulas
 
-Array formulas in openxml spreadsheets allow performing multiple calculations on a data vector or 'array' instead of a single cell. An array is similar to a vector in R. Unlike regular formulas that operate on a single value, array formulas can process multiple values simultaneously. An important distinction is that that you need array formulas, whenever the formula evaluates an array, even if the output creates only a single cell. So something like this `SUM(ABS(A2:A11))` would require an array formula, because the `SUM()` function is called on a function that returns an array `ABS(A2:A11)`. If the previous formula in written as basic formula, spreadsheet software is likely to mess it up and tries to insert `@` characters in the formula.
+Array formulas in openxml spreadsheets allow you to perform multiple calculations on a data vector or 'array' instead of a single cell. An array is similar to a vector in R. Unlike regular formulas that operate on a single value, array formulas can process multiple values simultaneously. An important distinction is that you need array formulas whenever the formula evaluates an array, even if the output creates only a single cell. So something like this `SUM(ABS(A2:A11))` would require an array formula, because the `SUM()` function is called on the result of a function that returns an array, `ABS(A2:A11)`. If the previous formula is written as a basic formula, spreadsheet software is likely to mess it up and try to insert `@` characters in the formula.
 
 ```{r}
 wb <- wb_workbook()$add_worksheet()$
@@ -79,9 +79,9 @@ wb <- wb_workbook()$add_worksheet()$
   add_formula(x = "A2:A7 * B2:B7", dims = "C2:C7", array = TRUE)
 ```
 
-## cells metadata (cm) formulas
+## Cell metadata (cm) formulas
 
-Similar to array formulas, these cell metadata (cm) formulas hide to the user that they are array formulas. Using these is implemented in `openxlsx2` \> 0.6.1:
+Similar to array formulas, these formulas use cell metadata (cm) to hide the fact that they are array formulas from the user. Support for these was implemented in `openxlsx2` \> 0.6.1:
 
 ```{r}
 wb <- wb_workbook()$add_worksheet()$
@@ -91,7 +91,7 @@ wb <- wb_workbook()$add_worksheet()$
 
 ## Array formulas creating multiple fields
 
-In the example below we want to use `MMULT()` which creates a matrix multiplication. This requires us to write an array formula and to specify the region where the output will be written to.
+In the example below we want to use `MMULT()` which performs matrix multiplication. This requires us to write an array formula and to specify the region where the output will be written.
 
 ```{r}
 m1 <- matrix(1:6, ncol = 2)
@@ -104,7 +104,7 @@ wb <- wb_workbook()$add_worksheet()$
 # wb$open()
 ```
 
-Similar a the coefficients of a linear regression
+Similarly, we can calculate the coefficients of a linear regression.
 
 ```{r}
 # we expect to find this in D1:E1
@@ -117,7 +117,7 @@ wb <- wb_workbook()$add_worksheet()$
 
 ## Modern spreadsheet functions
 
-Spreadsheet functions are constantly evolving and similarly extended. Several formulas introduced in the MS365 Excel versions require `_xlfn.` as prefix for the function name. Such formulas will only be evaluated with compatible spreadsheet software. In case of doubt, see [Excel functions (alphabetical)](https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188) for a list of all functions and an indicator for the software version in which they were introduced.
+Spreadsheet functions are constantly evolving and being extended. Several formulas introduced in the MS365 Excel versions require `_xlfn.` as a prefix for the function name. Such formulas will only be evaluated with compatible spreadsheet software. In case of doubt, see [Excel functions (alphabetical)](https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188) for a list of all functions and an indicator for the software version in which they were introduced.
 
 ```{r, warning=FALSE}
 wb <- wb_workbook()$add_worksheet()$
@@ -130,7 +130,7 @@ wb <- wb_workbook()$add_worksheet()$
   )
 ```
 
-For lambda functions you might need additional parameter prefixes: `_xlpm.`. Below the code for `=MAKEARRAY(3,3,LAMBDA(r,c,r*c))`.
+For lambda functions, you might need additional parameter prefixes: `_xlpm.`. Below is the code for `=MAKEARRAY(3,3,LAMBDA(r,c,r*c))`.
 
 ```{r, warning=FALSE}
 wb$add_formula(
@@ -140,11 +140,11 @@ wb$add_formula(
 )
 ```
 
-There is a helper package to support modern spreadsheet formulas called `spaghetti` see @sec-spaghetti.
+There is a helper package to support modern spreadsheet formulas called `spaghetti`; see @sec-spaghetti.
 
 ## Shared formulas
 
-A neat feature in spreadsheet software is that you can drag cells around to fill cells with content of other cells. Whenever you are dragging a cell containing a formula, this formula will be extended onto other cell regions. This is called a shared formula. In `openxlsx2` you can use shared formulas starting with release `1.9`.
+A neat feature in spreadsheet software is that you can drag cells around to fill cells with content of other cells. When you drag a cell containing a formula, the formula is extended to other cells. This is called a shared formula. In `openxlsx2` you can use shared formulas starting with release `1.9`.
 
 ```{r}
 df <- data.frame(
@@ -161,7 +161,7 @@ wb_to_df(wb, show_formula = TRUE)
 
 ## Cell error handling
 
-Spreadsheet users will be familiar with various errors thrown once formulas are used. These are not always useful in spreadsheet software and can be removed using `wb_add_ignore_error()`. This function allows to fine tune the errors that are returned per cell.
+Spreadsheet users will be familiar with various errors thrown once formulas are used. These are not always useful in spreadsheet software and can be removed using `wb_add_ignore_error()`. This function allows you to fine-tune the errors that are returned per cell.
 
 ```{r}
 wb <- wb_workbook()$add_worksheet()$
@@ -172,7 +172,7 @@ wb <- wb_workbook()$add_worksheet()$
 
 ## `dataTable` formulas[^openxlsx2_formulas_manual-1]
 
-[^openxlsx2_formulas_manual-1]: this example was originally provided by \@zykezero for `openxlsx`.
+[^openxlsx2_formulas_manual-1]: This example was originally provided by \@zykezero for `openxlsx`.
 
 |     | A           | B    | C              |
 |-----|-------------|------|----------------|
@@ -181,9 +181,9 @@ wb <- wb_workbook()$add_worksheet()$
 | 3   | 30          | 11   | 2              |
 | 4   | 40          | 13   | 3              |
 
-Given a basic table like the above, a similarly basic formula for `total_sales` would be `= A2 * C2` with the row value changing at each row.
+Given a basic table like the above, a similarly basic formula for `total_sales` would be `= A2 * C2` with the row number changing for each row.
 
-An implementation for this formula using `wb_add_formula()` would look this (taken from current documentation) lets say we've read in the data and assigned it to the table `company_sales`
+An implementation for this formula using `wb_add_formula()` would look like this (taken from the current documentation). Let's say we've read the data and assigned it to the table `company_sales`.
 
 ```{r}
 ## creating example data
@@ -208,13 +208,13 @@ wb <- wb_workbook()$
 
 Then we create the workbook, worksheet, and use `wb_add_data_table()`.
 
-One of the advantages of the openxml `dataTable` syntax is that we don't have to specify row numbers or columns as letters. The table also grows dynamically, adding new rows as new data is appended and extending formulas to the new rows. These `dataTable` have named columns that we can use instead of letters. When writing the formulas within the `dataTable` we would use the following syntax `[@[column_name]]` to reference the current row. So the `total_sales` formula written in openxml in `dataTable` would look like this; `=[@[sales_price]] * [@[sales_quantity]]`
+One of the advantages of the openxml `dataTable` syntax is that we don't have to specify row numbers or columns as letters. The table also grows dynamically, adding new rows as new data is appended and extending formulas to the new rows. These `dataTable` objects have named columns that we can use instead of letters. When writing the formulas within the `dataTable` we would use the following syntax `[@[column_name]]` to reference the current row. So the `total_sales` formula written in openxml in `dataTable` would look like this: `=[@[sales_price]] * [@[sales_quantity]]`
 
-If we are writing the formula outside of the `dataTable` we have to reference the table name. In this case lets say the table name is 'daily_sales' `=daily_sales[@[sales_price]] * daily_sales[@[sales_quantity]]`
+If we are writing the formula outside of the `dataTable`, we have to reference the table name. In this case, let's say the table name is 'daily_sales': `=daily_sales[@[sales_price]] * daily_sales[@[sales_quantity]]`
 
-However, if we were to pass this as the text for the formula to be written it would cause an error because the syntax that openxml requires for selecting the current row is different.
+However, if we were to pass this as the text for the formula to be written, it would cause an error because the syntax that openxml requires for selecting the current row is different.
 
-In openxml the `dataTable` formula looks like this:
+In openxml, the `dataTable` formula looks like this:
 
 ```XML
 <calculatedColumnFormula>
@@ -222,7 +222,7 @@ In openxml the `dataTable` formula looks like this:
 </calculatedColumnFormula>
 ```
 
-Now we can see that openxml replaces `[@[sales_price]]` with `daily_sales[[#This Row],[sales_price]]` We must then use this syntax when writing formulas for `dataTable`
+Now we can see that openxml replaces `[@[sales_price]]` with `daily_sales[[#This Row],[sales_price]]`. We must then use this syntax when writing formulas for `dataTable` objects.
 
 ```{r}
 ## Because we want the `dataTable` formula to propagate down the entire column
@@ -266,7 +266,7 @@ wb$
   )
 ```
 
-And if we open the workbook to view the table we created we can see that the formula has worked.
+If we open the workbook to view the table we created, we can see that the formula has worked.
 
 |   | A | B | C | D | E | F | G |
 |---------|---------|---------|---------|---------|---------|---------|---------|
@@ -284,7 +284,7 @@ We can also see that it has replaced `[#This Row]` with `@`.
 | 3 | 30 | 11 | 2 | =\[\@sales_price\] - \[\@COGS\] | =\[\@COGS\] \* \[\@sales_quantity\] | =\[\@sales_price\] \* \[\@sales_quantity\] | =\[\@\[total_sales\]\] - \[\@\[total_COGS\]\] |
 | 4 | 40 | 13 | 3 | =\[\@sales_price\] - \[\@COGS\] | =\[\@COGS\] \* \[\@sales_quantity\] | =\[\@sales_price\] \* \[\@sales_quantity\] | =\[\@\[total_sales\]\] - \[\@\[total_COGS\]\] |
 
-For completion, the formula as we wrote it appears as;
+For completeness, the formulas as we wrote them appear as follows:
 
 | D | E | F | G |
 |------------------|------------------|-------------------|------------------|
@@ -332,7 +332,7 @@ wb$add_formula(
 # wb$open()
 ```
 
-## Example: Third party helper
+## Example: Third-party helper
 
 A helper for debugging spreadsheet formulas is `tidyxl::xlex()`.
 
@@ -350,7 +350,7 @@ wb$to_df(dims = "N2", show_formula = TRUE, col_names = FALSE) |>
   tidyxl::xlex()
 ```
 
-## Example: Whatever I try, my formula wont work, what to do?
+## Example: Whatever I try, my formula won't work. What should I do?
 
 Sometimes a formula doesn’t behave as expected. You may notice unexpected "\@" symbols appearing when you type it, or the formula simply looks wrong. What can you do? The easiest approach is to enter the formula directly into a spreadsheet, verify that it works, save the file, and then load it using `wb_to_df(show_formula = TRUE, ...)` as shown earlier.
 

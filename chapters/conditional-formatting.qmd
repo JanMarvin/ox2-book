@@ -11,28 +11,28 @@ set.seed(123)
 library(openxlsx2)
 ```
 
-With `openxlsx2` it is possible to add conditional formatting, databars, and sparklines to the spreadsheet as a dynamic layer to data visualization, enhancing the interpretation and analysis of information. They help with presenting complex data sets, providing a visual representation that goes beyond raw numbers. It is possible to modify each with various style options.
+With `openxlsx2` it is possible to add conditional formatting, databars, and sparklines to the spreadsheet as a dynamic layer of data visualization, enhancing the interpretation and analysis of information. They help present complex datasets, providing a visual representation that goes beyond raw numbers. It is possible to modify each with various style options.
 
 **1. Conditional Formatting:**
-Conditional formatting enables users to apply a cell style overlay based on predefined rules. This can highlight patterns, trends, and anomalies within the data. The rules make it possible to provide a visual highlighting without having to style every cell individually.
+Conditional formatting enables users to apply a cell style overlay based on predefined rules. This can highlight patterns, trends, and anomalies within the data. The rules make it possible to highlight data visually without having to style every cell individually.
 
 **2. Databars:**
-Databars are a specific type of conditional formatting that adds horizontal bars within cells to represent the values they contain. Similar to a `barplot` just spreading as an overlay across multiple rows. The length of the bar corresponds to the magnitude of the data, allowing for a quick and intuitive comparison between different values.
+Databars are a specific type of conditional formatting that adds horizontal bars within cells to represent the values they contain. They resemble a bar plot spread across multiple rows. The length of the bar corresponds to the magnitude of the data, allowing for a quick and intuitive comparison between different values.
 
 **3. Sparklines:**
 Sparklines are compact, miniature charts embedded within a single cell, offering a condensed visual representation of trends or variations in a dataset. These tiny graphs, such as line charts, bar charts, or win/loss charts, provide a quick overview of the data's trajectory without the need for a separate chart. Sparklines are especially valuable when it is required to maintain a compact layout while still conveying the overall patterns in the data.
 
 ## Conditional Formatting
 
-Conditional formatting is helpful to visually emphasize trends, outliers, or other important aspects of the data it is applied to. In `openxlsx2` conditional formatting is applied as follows:
+Conditional formatting is helpful to visually emphasize trends, outliers, or other important aspects of the data it is applied to. In `openxlsx2`, conditional formatting is applied as follows:
 
-1. Select dimension range: First select, the range of cells to which the conditional formatting is applied to.
+1. Select dimension range: First, select the range of cells to which the conditional formatting will be applied.
 
 2. Define a rule: Define a rule or condition that will be used for the formatting.
 
-3. Define a style: (optional) the style used by conditional formatting of various cells can differ. This styles can include for example changes to the font, background, borders.
+3. Define a style (optional): The style used by conditional formatting of various cells can differ. These styles can include, for example, changes to the font, background, and borders.
 
-We will use the following workbook and the two styles to differentiate in negative and positive values.
+We will use the following workbook and the two styles to distinguish between negative and positive values.
 
 ```{r}
 library(openxlsx2)
@@ -44,7 +44,7 @@ wb$add_dxfs_style(name = "posStyle", font_color = wb_color(hex = "FF006100"),
                   bg_fill = wb_color(hex = "FFC6EFCE"))
 ```
 
-### Rule applies to all each cell in range
+### Rule applies to each cell in the range
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_cells.png")
@@ -68,7 +68,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight row dependent on first cell in row
+### Highlight rows based on the first cell in each row
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_moving_row.png")
@@ -92,7 +92,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight column dependent on first cell in column
+### Highlight columns based on the first cell in each column
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_moving_col.png")
@@ -116,7 +116,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight entire range cols X rows dependent only on cell A1
+### Highlight the entire range based only on cell A1
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_dependent_on.png")
@@ -210,7 +210,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Cells begins with text
+### Cells beginning with text
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_begins_with.png")
@@ -228,7 +228,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Cells ends with text
+### Cells ending with text
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_ends_with.png")
@@ -246,7 +246,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Colorscale colors cells based on cell value
+### Color scales color cells based on their values
 
 ```{r echo=FALSE, warning=FALSE, out.width="100%", fig.cap="Yep, that is a color scale image."}
 knitr::include_graphics("../img/cf_color_scale.png")
@@ -259,7 +259,7 @@ wb$add_worksheet("colorScale", zoom = 30)
 wb$add_data("colorScale", x = df, col_names = FALSE) ### write data.frame
 ```
 
-Rule is a vector or colors of length 2 or 3 (any hex color or any of `colors()`). If rule is `NULL`, min and max of cells is used. Rule must be the same length as style or L.
+The rule is a vector of 2 or 3 colors (any hex color or any of `colors()`). If rule is `NULL`, the minimum and maximum cell values are used. Rule must be the same length as style or L.
 
 ```{r}
 wb$add_conditional_formatting(
@@ -279,7 +279,7 @@ wb$set_row_heights("colorScale", rows = seq_len(nrow(df)), heights = 7.5)
 knitr::include_graphics("../img/cf_between.png")
 ```
 
-Highlight cells in interval \[-2, 2\]
+Highlight cells in the interval \[-2, 2\]
 
 ```{r}
 wb$add_worksheet("between")
@@ -315,7 +315,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-Highlight top 20 percentage in column `y`
+Highlight top 20 percent in column `y`
 
 ```{r}
 wb$add_conditional_formatting(
@@ -350,7 +350,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-Highlight bottom 20 percentage in column `y`
+Highlight bottom 20 percent in column `y`
 
 ```{r}
 wb$add_conditional_formatting(
@@ -369,7 +369,7 @@ wb$add_worksheet("logical operators")
 knitr::include_graphics("../img/cf_logical_operators.png")
 ```
 
-You can use Excels logical Operators
+You can use Excel's logical operators
 
 ```{r}
 wb$add_data("logical operators", 1:10)

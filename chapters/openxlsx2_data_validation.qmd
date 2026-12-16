@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-Contrary to R objects like vectors or data frames, spreadsheets can contain various types of data in any type of order. A string followed by a date and a formula is not uncommon in spreadsheets. Thankfully even spreadsheets provide a tool to validate some input. This is called data validation. A tool that enhances data integrity and accuracy. By setting specific criteria and constraints for data entry, users can ensure that the data entered into cells meets predefined standards and rules. These rules apply to cells that expect data entry as well as cells that already contain data. Using data validation can help to prevent errors, maintain consistency, and streamline data even in a flexible environment such as a spreadsheet. Key aspects of data validation include creating drop-down lists for easy selection, applying date and number constraints to ensure appropriate data ranges, and using custom formulas to enforce complex validation rules. Understanding and implementing data validation can protect the user from otherwise hard to spot mistakes.
+Unlike R objects such as vectors or data frames, spreadsheets can contain various types of data in any order. A string followed by a date and a formula is not uncommon in spreadsheets. Thankfully, even spreadsheets provide a tool to validate some input. This is called data validation, a tool that enhances data integrity and accuracy. By setting specific criteria and constraints for data entry, users can ensure that the data entered into cells meets predefined standards and rules. These rules apply to cells that expect data entry as well as cells that already contain data. Using data validation can help to prevent errors, maintain consistency, and streamline data entry even in a flexible environment such as a spreadsheet. Key aspects of data validation include creating drop-down lists for easy selection, applying date and number constraints to ensure appropriate data ranges, and using custom formulas to enforce complex validation rules. Understanding and implementing data validation can protect the user from otherwise hard-to-spot mistakes.
 
 We begin with a small dataset that we want to test with data validation.
 
@@ -24,7 +24,7 @@ df <- data.frame(
 
 ## Checking numeric ranges and text lengths
 
-In the next two code snippets we are going to check for a specific `type` of data, if a condition defined by `operator` is met for a selection or range of `values`. We construct a workbook that will be filled with four sheets of data tables and data validation for the workbook.
+In the next two code snippets, we are going to check whether data of a specific `type` meets a condition defined by `operator` for a selection or range of `values`. We construct a workbook that will be filled with four sheets of data tables and data validation for the workbook.
 
 ```{r}
 library(openxlsx2)
@@ -42,7 +42,7 @@ wb <- wb_workbook()$
   )
 ```
 
-In the screenshot below, the green flag in the top left corner indicates a warning thrown by the data validation rule implemented.
+In the screenshot below, the green flag in the top-left corner indicates a warning thrown by the data validation rule implemented.
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/dv_sheet1.png")
@@ -50,7 +50,7 @@ knitr::include_graphics("../img/dv_sheet1.png")
 
 ## Date and Time cell validation
 
-In the code below we use a new data operator `greaterThanOrEqual`, all operators can be found in the documentation for `wb_add_data_validation()`. Here we add checks for a specific date and a range of timestamps that are allowed.
+In the code below, we use a new data operator, `greaterThanOrEqual`. All operators can be found in the documentation for `wb_add_data_validation()`. Here we add checks for a specific date and a range of timestamps that are allowed.
 
 ```{r}
 wb$
@@ -68,7 +68,7 @@ wb$
 
 ```
 
-There are many warnings in here too.
+There are many warnings here too.
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/dv_sheet2.png")
@@ -76,7 +76,7 @@ knitr::include_graphics("../img/dv_sheet2.png")
 
 ## validate list: validate inputs on one sheet with another
 
-In the code below we create a sample list from the `iris` dataset on `Sheet 4` and reference this a list options for column `A` on `Sheet 3`. Our references do not have to be from the same dataset, it can be anything else. This helps, if you do not want to store the values in the `wb_add_data_validation()` step and or want to be able to quickly adjust the possible values.
+In the code below, we create a sample list from the `iris` dataset on `Sheet 4` and reference this as the list of options for column `A` on `Sheet 3`. Our references do not have to be from the same dataset. This helps if you do not want to store the values in the `wb_add_data_validation()` step or want to be able to quickly adjust the possible values.
 
 ```{r}
 wb$
@@ -88,7 +88,7 @@ wb$
                       value = "'Sheet 4'!$A$1:$A$10")
 ```
 
-Below is the drop down list and the input used to populate it.
+Below is the drop-down list and the input used to populate it.
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/dv_sheet3.png")
@@ -97,7 +97,7 @@ knitr::include_graphics("../img/dv_sheet4.png")
 
 ## validate list: validate inputs with values
 
-In the code below we create drop down lists for values directly passed to `wb_add_data_validation()`. In the upper cell range options `"O1"` and `"O2"` are available, in the lower cell range `"O2"` and `"O3"`. Using values directly is helpful if there are only a few values and it is not required to provide a list of values on a spreadsheet.
+In the code below, we create drop-down lists for values directly passed to `wb_add_data_validation()`. In the upper cell range, options `"O1"` and `"O2"` are available; in the lower cell range, `"O2"` and `"O3"`. Using values directly is helpful if there are only a few values and there is no need to provide a list of values on a spreadsheet.
 
 ```{r}
   wb <- wb_workbook()$
@@ -129,7 +129,7 @@ In the code below we create drop down lists for values directly passed to `wb_ad
     add_formula(dims = "B2", x = formula_new)
 ```
 
-### Example 2: create hyperlink to github
+### Example 2: create hyperlink to GitHub
 
 ```{r}
   wb <- wb_workbook()$

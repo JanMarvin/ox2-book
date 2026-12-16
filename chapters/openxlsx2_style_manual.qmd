@@ -15,13 +15,13 @@ Welcome to the `openxlsx2` styling manual. This guide demonstrates how to transf
 
 ## Colors, text rotation and number formats
 
-Below we show you two ways how to create styled tables with `openxlsx2` one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table. We show both ways to create styles in `openxlsx2` to show how you could build on our functions or create your very own functions.
+Below, we show you two ways to create styled tables with `openxlsx2`: one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table. We demonstrate both ways to create styles in `openxlsx2` so that you can see how you could build on our functions or create your very own functions.
 
 ```{r echo=FALSE, warning=FALSE, out.width="100%", fig.cap="The example below, with increased column width."}
 knitr::include_graphics("../img/worksheet_styling.png")
 ```
 
-### the quick way: using high-level functions
+### The quick way: using high-level functions
 
 ```{r}
 library(openxlsx2)
@@ -64,7 +64,7 @@ for (i in seq_along(x)) {
 # wb$open()
 ```
 
-### the long way: using bare-metal functions
+### The long way: using bare-metal functions
 
 ```{r}
 # create workbook
@@ -156,7 +156,7 @@ wb$worksheets[[1]]$sheetPr <- xml_node_create(
 
 ### numfmts
 
-Per default `openxlsx2` will pick up number formats for selected R classes.
+By default `openxlsx2` will pick up number formats for selected R classes.
 
 ```{r}
 ## Create Workbook object and add worksheets
@@ -233,7 +233,7 @@ options("openxlsx2.datetimeFormat" = NULL)
 options("openxlsx2.numFmt" = NULL)
 ```
 
-## Modifying the column and row widths
+## Modifying column widths and row heights
 
 ### wb_set_col_widths
 
@@ -291,13 +291,13 @@ knitr::include_graphics("../img/ws_border_4.png")
 
 ### styled table
 
-Below we show you two ways how to create styled tables with `openxlsx2` one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table.
+Below, we show you two ways to create styled tables with `openxlsx2`: one using the high-level functions to style worksheet areas and one using the bare-metal approach of creating the identical table.
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/styled_table.png")
 ```
 
-#### the quick way: using high-level functions
+#### The quick way: using high-level functions
 
 ```{r}
 # add some dummy data to the worksheet
@@ -327,7 +327,7 @@ wb <- wb_workbook() |>
   )
 ```
 
-#### the long way: creating everything from the bone
+#### The long way: using bare-metal functions
 
 ```{r}
 # add some dummy data to the worksheet
@@ -404,7 +404,7 @@ for (i in 0:9) {
 
 ## Copy cell styles
 
-It is possible to copy the styles of several cells at once. In the following example, the styles of some cells from a formatted workbook are applied to a previously empty cell range. Be careful though, `wb_get_cell_style()` returns only some styles, so you have to make sure that the copy-from and copy-to dimensions match in a meaningful way.
+It is possible to copy the styles of several cells at once. In the following example, the styles of some cells from a formatted workbook are applied to a previously empty cell range. Be careful, though: `wb_get_cell_style()` returns only some styles, so you have to make sure that the copy-from and copy-to dimensions match in a meaningful way.
 
 ```{r}
 xl <- system.file("extdata", "oxlsx2_sheet.xlsx", package = "openxlsx2")
@@ -419,7 +419,7 @@ knitr::include_graphics("../img/sy_copycellstyle.png")
 
 ## Style strings
 
-Using `fmt_txt()` is possible to style strings independently of the cell containing the string.
+Using `fmt_txt()`, it is possible to style strings independently of the cell containing the string.
 
 ```{r}
 txt <-
@@ -436,7 +436,7 @@ wb <- wb_workbook()$add_worksheet()$add_data(x = txt, col_names = FALSE)
 knitr::include_graphics("../img/sy_fmttxt.png")
 ```
 
-As shown above it is possible to combine multiple styles together into a longer string. It is even possible to use `fmt_txt()` as `na.strings`:
+As shown above, it is possible to combine multiple styles into a longer string. It is even possible to use `fmt_txt()` as `na.strings`:
 
 ```{r}
 df <- mtcars
@@ -453,7 +453,7 @@ knitr::include_graphics("../img/sy_redna.png")
 
 ## Create custom table styles
 
-With `create_tablestyle()` it is possible to create your own table styles. This function uses `create_dxfs_style()` (just like your spreadsheet software does). Therefore, it is not quite as user-friendly. The following example shows how the function creates a red table style. The various dxfs styles must be created and assigned to the workbook (similar styles are used in conditional formatting). In `create_tablestyle()` these styles are assigned to the table style elements. Once the table style is created, it must also be assigned to the workbook. After that you can use it in the workbook like any other table style.
+With `create_tablestyle()`, it is possible to create your own table styles. This function uses `create_dxfs_style()` (just like your spreadsheet software does). Therefore, it is not quite as user-friendly. The following example shows how the function creates a red table style. The various dxfs styles must be created and assigned to the workbook (similar styles are used in conditional formatting). In `create_tablestyle()`, these styles are assigned to the table style elements. Once the table style is created, it must also be assigned to the workbook. After that, you can use it in the workbook like any other table style.
 
 ```{r}
 # a red table style
@@ -721,7 +721,7 @@ wb <- wb_workbook(theme = "LibreOffice")$add_worksheet()
 wb$get_base_colors()
 ```
 
-An example how `openxlsx2` got the themes and colors from spreadsheets can be found in the `inst` folder, this should make it possible to extract or create custom themes, for example, aligned with corporate identity.
+An example of how `openxlsx2` obtains themes and colors from spreadsheets can be found in the `inst` folder. This should make it possible to extract or create custom themes, for example, aligned with corporate identity.
 
 ``` r
 system.file("extdata/themes.R", package = "openxlsx2")
@@ -729,7 +729,7 @@ system.file("extdata/themes.R", package = "openxlsx2")
 
 ## Styled columns / rows
 
-In addition to individually styled cells, spreadsheets can also have styled columns and rows. Though, these column and row styles are overridden by cell styles. Therefore, if a row is filled with yellow, initialized cells in this row are not impacted by the yellow color. Therefore it is required to individually style these cells too.
+In addition to individually styled cells, spreadsheets can also have styled columns and rows. However, these column and row styles are overridden by cell styles. Therefore, if a row is filled with yellow, initialized cells in this row are not impacted by the yellow color. These cells must therefore also be styled individually.
 
 ```{r}
 wb <- wb_workbook()
@@ -762,9 +762,9 @@ wb$add_data(sheet = "rows", dims = dims, x = mm, col_names = FALSE)
 knitr::include_graphics("../img/sy_across.png")
 ```
 
-Styling columns and rows is quicker and memory efficient. In the first example all columns are modified, but the entire modification can be boiled down to a single XML string.
+Styling columns and rows is quicker and more memory-efficient. In the first example, all columns are modified, but the entire modification can be boiled down to a single XML string.
 
-A neat example of this is the following: a user wanted to lock certain cells on a worksheet. To achieve this, we have to apply an unlocked style to the entire worksheet. Afterwards we can select a few cells that we want to lock.
+A neat example of this is the following: a user wanted to lock certain cells on a worksheet. To achieve this, we have to apply an unlocked style to the entire worksheet. Afterward, we can select a few cells that we want to lock.
 
 ```{r}
 wb <- wb_workbook()$add_worksheet()
@@ -797,7 +797,7 @@ wb$protect()
 
 ## Styling with `dims`
 
-It is possible to style multiple cells at once using `dims`. This is way faster than looping over rows, columns or both as would be required in the example below.
+It is possible to style multiple cells at once using `dims`. This is much faster than looping over rows, columns or both as would be required in the example below.
 
 ```{r}
 set.seed(123)
