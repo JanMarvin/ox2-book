@@ -24,7 +24,17 @@
     "href": "index.html#where-to-get-help",
     "title": "The openxlsx2 book",
     "section": "Where to get help",
-    "text": "Where to get help\nFor all things openxlsx2, consult our discussion board at https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a\n\n\n\n\nBarbone, Jordan Mark, and Jan Marvin Garbuszus. 2024. Openxlsx2: Read, Write and Edit ’Xlsx’ Files. https://janmarvin.github.io/openxlsx2/.",
+    "text": "Where to get help\nFor all things openxlsx2, consult our discussion board at https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#thanks",
+    "href": "index.html#thanks",
+    "title": "The openxlsx2 book",
+    "section": "Thanks",
+    "text": "Thanks\nThis book is the culmination of many people’s individual contributions. It starts with the contributors and maintainers of the openxlsx team. It was Philipp Schauberger who invited me as a contributor and with whom I discussed the idea of using pugixml as the XML library underneath openxlsx. Jordan Mark Barbone brought the idea of using R6 and the wrappers, and has shaped the design of the package in ways I would never have come up with. Later, Olivier Roy hopped on. He guided my hand when we aligned the API on snake case and a consistent set of arguments, and he crafted wb_dims() into the powerhouse it is today.\nBut many other people have joined in over the years. People who opened issues to let us know when something was not working as intended, or when they wanted something improved. Contributors who sent in pull requests of all sizes, from one-liners fixing a typo to complex new logic, like Paul Schmidt, who spent several months helping us improve various corner cases of the package. And there are those who keep the spirit alive, who use the package or tell others about it, in all parts of the world and for all kinds of tasks, who praise it or who shame us (preferably by letting us know and giving us a chance to improve). Without the work of these many volunteers, openxlsx2 would not be the package we have and use today.\nWhile the writing itself was a more solitary endeavor, I am grateful to James Hayes for proofreading the book as it stood in December 2026. Any errors that remain, or that I have added since, are my own.\n\n\n\n\nBarbone, Jordan Mark, and Jan Marvin Garbuszus. 2024. Openxlsx2: Read, Write and Edit ’Xlsx’ Files. https://janmarvin.github.io/openxlsx2/.",
     "crumbs": [
       "Preface"
     ]
@@ -944,7 +954,7 @@
     "href": "chapters/openxlsx2_extending.html",
     "title": "\n15  Extending openxlsx2\n",
     "section": "",
-    "text": "15.1 msoc - Encrypting / Decrypting workbooks\nYou might want to look at msoc (Garbuszus 2023) for Open XML file-level encryption and decryption.\nlibrary(msoc)\n\nxlsx &lt;- temp_xlsx()\n\n# let us write some worksheet\nwb_workbook()$add_worksheet()$add_data(x = mtcars)$save(xlsx)\n\n# now we can encrypt it\nencrypt(xlsx, xlsx, pass = \"msoc\")\n#&gt; [1] \"/tmp/RtmpyC2pn5/temp_xlsx_24f029717a37.xlsx\"\n\n# the file is encrypted, we can not read it\ntry(wb &lt;- wb_load(xlsx))\n#&gt; Error in eval(expr, envir) : encrypted files are not supported\n\n# we have to decrypt it first\ndecrypt(xlsx, xlsx, pass = \"msoc\")\n#&gt; [1] \"/tmp/RtmpyC2pn5/temp_xlsx_24f029717a37.xlsx\"\n\n# now we can load it again\nwb_load(xlsx)$to_df() |&gt; head()\n#&gt;    mpg cyl disp  hp drat    wt  qsec vs am gear carb\n#&gt; 2 21.0   6  160 110 3.90 2.620 16.46  0  1    4    4\n#&gt; 3 21.0   6  160 110 3.90 2.875 17.02  0  1    4    4\n#&gt; 4 22.8   4  108  93 3.85 2.320 18.61  1  1    4    1\n#&gt; 5 21.4   6  258 110 3.08 3.215 19.44  1  0    3    1\n#&gt; 6 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2\n#&gt; 7 18.1   6  225 105 2.76 3.460 20.22  1  0    3    1",
+    "text": "15.1 msoc - Encrypting / Decrypting workbooks\nYou might want to look at msoc (Garbuszus 2023) for Open XML file-level encryption and decryption.\nlibrary(msoc)\n\nxlsx &lt;- temp_xlsx()\n\n# let us write some worksheet\nwb_workbook()$add_worksheet()$add_data(x = mtcars)$save(xlsx)\n\n# now we can encrypt it\nencrypt(xlsx, xlsx, pass = \"msoc\")\n#&gt; [1] \"/tmp/Rtmp4qm76F/temp_xlsx_23e55aabe48a.xlsx\"\n\n# the file is encrypted, we can not read it\ntry(wb &lt;- wb_load(xlsx))\n#&gt; Error in eval(expr, envir) : encrypted files are not supported\n\n# we have to decrypt it first\ndecrypt(xlsx, xlsx, pass = \"msoc\")\n#&gt; [1] \"/tmp/Rtmp4qm76F/temp_xlsx_23e55aabe48a.xlsx\"\n\n# now we can load it again\nwb_load(xlsx)$to_df() |&gt; head()\n#&gt;    mpg cyl disp  hp drat    wt  qsec vs am gear carb\n#&gt; 2 21.0   6  160 110 3.90 2.620 16.46  0  1    4    4\n#&gt; 3 21.0   6  160 110 3.90 2.875 17.02  0  1    4    4\n#&gt; 4 22.8   4  108  93 3.85 2.320 18.61  1  1    4    1\n#&gt; 5 21.4   6  258 110 3.08 3.215 19.44  1  0    3    1\n#&gt; 6 18.7   8  360 175 3.15 3.440 17.02  0  0    3    2\n#&gt; 7 18.1   6  225 105 2.76 3.460 20.22  1  0    3    1",
     "crumbs": [
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Extending `openxlsx2`</span>"
     ]
