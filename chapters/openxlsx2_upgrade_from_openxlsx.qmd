@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 
 ## Basic read and write functions
 
-Welcome to the `openxlsx2` update vignette. In this vignette we will take some common code examples from `openxlsx` and show you how similar results can be replicated in `openxlsx2`. Thank you for taking a look, and let's get started. While previous `openxlsx` functions used the `.` in function calls, as well as camelCase, we have tried to switch to snake_case (this is still a work in progress, there may still be function arguments that use camelCase).
+Welcome to the `openxlsx2` update vignette. In this vignette, we will take some common code examples from `openxlsx` and show you how similar results can be replicated in `openxlsx2`. Thank you for taking a look, and let's get started. While previous `openxlsx` functions used the `.` in function calls, as well as camelCase, we have tried to switch to snake_case (this is still a work in progress; there may still be function arguments that use camelCase).
 
 ### Read xlsx or xlsm files
 
@@ -39,11 +39,11 @@ This has changed to this:
 openxlsx2::read_xlsx(file = file)
 ```
 
-As you can see, we return the spreadsheet return codes (e.g., `#NUM`) in openxlsx2. Another thing to see above, we return the cell row as rowname for the data frame returned. `openxlsx2` should return a data frame of the selected size, even if it empty. If you preferred `openxlsx::readWorkbook()` this has become `wb_read()`. All of these are wrappers for the newly introduced function `wb_to_df()` which provides the most options. `read_xlsx()` and `wb_read()` were created for backward comparability.
+As you can see, we return the spreadsheet return codes (e.g., `#NUM`) in openxlsx2. As shown above, the data frame can use the cell row numbers as row names. `openxlsx2` should return a data frame of the selected size, even if it is empty. If you preferred `openxlsx::readWorkbook()`, this has become `wb_read()`. All of these are wrappers for the newly introduced function `wb_to_df()`, which provides the most options. `read_xlsx()` and `wb_read()` were created for backward compatibility.
 
 ## Write xlsx files
 
-Basic writing in `openxlsx2` behaves identical to `openxlsx`. Though be aware that `overwrite` is an optional parameter in `openxlsx2` and just like in other functions like `base::write.csv()` if you write onto an existing file name, this file will be replaced.
+Basic writing in `openxlsx2` behaves identically to `openxlsx`. Be aware, though, that `overwrite` is an optional parameter in `openxlsx2` and, as with functions such as `utils::write.csv()`, writing to an existing filename will replace that file.
 
 Setting the output to some temporary xlsx file
 
@@ -67,17 +67,17 @@ openxlsx2::write_xlsx(iris, file = output, col_names = TRUE)
 
 ## Basic workbook functions
 
-Workbook functions have been renamed to begin with `wb_` there are plenty of these in the package, therefore looking at the man pages seems to be the fastest way. Yet, it all begins with loading the workbook.
+Workbook functions have been renamed to begin with `wb_`. There are plenty of these in the package, so looking at the man pages seems to be the fastest way. Yet, it all begins with loading the workbook.
 
 ### Loading a workbook
 
-A major feature in `openxlsx` are workbooks. Obviously they remain a central piece in `openxlsx2`. Previous you would load them with:
+Workbooks are a major feature of `openxlsx`. Obviously, they remain a central piece in `openxlsx2`. Previously, you would load them with:
 
 ```{r old_workbook, eval = FALSE}
 wb <- openxlsx::loadWorkbook(file = file)
 ```
 
-In `openxlsx2` loading was changed to:
+In `openxlsx2`, loading was changed to:
 
 ```{r workbook}
 wb <- wb_load(file = file)
@@ -87,7 +87,7 @@ There are plenty of functions to interact with workbooks and we will not describ
 
 ### Styles
 
-One of the biggest user facing change was the removal of the `stylesObject`. In the following section we use code from [`openxlsx::addStyle()`](https://ycphs.github.io/openxlsx/reference/addStyle.html)
+One of the biggest user-facing changes was the removal of the `stylesObject`. In the following section, we use code from [`openxlsx::addStyle()`](https://ycphs.github.io/openxlsx/reference/addStyle.html)
 
 ```{r old_style, eval = FALSE}
 # openxlsx
@@ -128,7 +128,7 @@ wb <- wb_workbook(creator = "My name here")$
 
 The code above uses chaining. If you prefer piping, we provide the chained functions with the prefix `wb_` so `wb_add_worksheet()`, `wb_add_data()`, `wb_add_border()` and `wb_set_col_widths()` would be the functions to use with pipes `|>` or `%>%`.
 
-With pipes the code from above becomes
+With pipes, the code above becomes:
 
 ```{r new_style_pipes}
 # openxlsx2 with pipes
@@ -201,7 +201,7 @@ dataValidation(wb, 1,
 )
 ```
 
-looks in `openxlsx2` something like this:
+looks something like this in `openxlsx2`:
 
 ```{r new_dv}
 # openxlsx2 with chains
@@ -232,9 +232,9 @@ wb <- wb_workbook() |>
 
 ### Saving
 
-Saving has been switched from `saveWorbook()` to `wb_save()` and opening a workbook has been switched from `openXL()` to `wb_open()`.
+Saving has been switched from `saveWorkbook()` to `wb_save()` and opening a workbook has been switched from `openXL()` to `wb_open()`.
 
 
 ### Style helper
 
-There is a custom style helper `wb_add_style()` available at <https://github.com/JanMarvin/openxlsx2/discussions/1418>, not to be confused with the `openxlsx2` function with an identical name, meaningful function names are hard to find). With this, it should be possible to keep the `openxlsx` style objects and convert them to `openxlsx2` style functions when saving. This function uses some internal `openxlsx2` functions and should only be used for a transition phase, when switching from `openxlsx` to `openxlsx2`.
+There is a custom style helper `wb_add_style()` available at <https://github.com/JanMarvin/openxlsx2/discussions/1418>, not to be confused with the `openxlsx2` function with an identical name (meaningful function names are hard to find). With this, it should be possible to keep the `openxlsx` style objects and convert them to `openxlsx2` style functions when saving. This function uses some internal `openxlsx2` functions and should only be used for a transition phase, when switching from `openxlsx` to `openxlsx2`.

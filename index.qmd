@@ -9,9 +9,9 @@ install.packages(
 )
 ```
 
-This is a work in progress book describing the features of [`openxlsx2`](https://github.com/JanMarvin/openxlsx2/) [@openxlsx2]. Having written a book before, I never imagined to ever write one again and therefore I shall not do it. But still I consider it a nice addition to have something more flexible as our `vignettes`.
+This is a work-in-progress book describing the features of [`openxlsx2`](https://github.com/JanMarvin/openxlsx2/) [@openxlsx2]. Having written a book before, I never imagined writing one again and therefore I shall not do it. Still, I consider it useful to have something more flexible than our `vignettes`.
 
-The `openxlsx2` book is a comprehensive guide to using the R package openxlsx2 for working with xlsx files. It covers core functionalities such as reading, writing, and editing office open xml (OOXML) spreadsheet files, alongside advanced features like styling worksheets, handling conditional formatting, creating charts, managing pivot tables, and adding data validation. The book also discusses extending the package's functionality and upgrading from the original openxlsx package. It was created in the hopes that it's a useful resource for R users needing spreadsheet file manipulation.
+The `openxlsx2` book is a comprehensive guide to using the R package openxlsx2 for working with xlsx files. It covers core functionalities such as reading, writing, and editing Office Open XML (OOXML) spreadsheet files, alongside advanced features like styling worksheets, handling conditional formatting, creating charts, managing pivot tables, and adding data validation. The book also discusses extending the package's functionality and upgrading from the original openxlsx package. It was created in the hope that it would be a useful resource for R users needing spreadsheet file manipulation.
 
 This manual was compiled using:
 
@@ -25,13 +25,13 @@ and
 packageVersion("openxlsx2")
 ```
 
-Graphics might reflect earlier states and are not constantly updated. If you find any irregularities where our code produces different output than expected, please let us know in the issue tracker at <https://github.com/JanMarvin/openxlsx2/>.
+Graphics might reflect earlier states and are not constantly updated. If you find any irregularities where our code produces output that differs from what is expected, please let us know in the issue tracker at <https://github.com/JanMarvin/openxlsx2/>.
 
 This manual is available online at
 
 <https://JanMarvin.github.io/ox2-book>
 
-or as PDF version at
+or as a PDF at
 
 <https://JanMarvin.github.io/ox2-book/The-%60openxlsx2%60-book.pdf>
 
@@ -41,4 +41,4 @@ For many more examples of what `openxlsx2` can do, have a look at the `Show and 
 
 ## Where to get help
 
-For all things `openxlsx2` consult our discussion board at <https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a>
+For all things `openxlsx2`, consult our discussion board at <https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a>

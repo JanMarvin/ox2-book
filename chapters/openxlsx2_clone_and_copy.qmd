@@ -11,11 +11,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-When using `openxlsx2` there are multiple ways to modify the workbook including various ways to copy and clone sheets, cells and styles.
+When using `openxlsx2`, there are multiple ways to modify the workbook, including various ways to copy and clone sheets, cells and styles.
 
 ## Copying cells
 
-It is possible to copy cells into different regions of the worksheet using `wb_copy_cells()`. There are three ways to copy cells: (1) as is, including styles, (2) as value replacing all formulas and (3) as reference to the cell origin. This can be seen in the following image, the transposed cell contains a formula pointing to the original cell.
+It is possible to copy cells into different regions of the worksheet using `wb_copy_cells()`. There are three ways to copy cells: (1) as is, including styles, (2) as values, replacing all formulas, and (3) as references to the original cells. This can be seen in the following image: the transposed cell contains a formula pointing to the original cell.
 
 ```{r}
 library(openxlsx2)
@@ -46,7 +46,7 @@ knitr::include_graphics("../img/copy_cells.png")
 
 ## Cloning worksheets
 
-Sometimes it is not enough to copy a cell range, sometimes you need to copy entire worksheets. This can be done using `wb_clone_worksheet()`. You can clone a worksheet in a workbook, but also across workbooks, though the first option is simpler and might provide more features. Cloning worksheets around that contain (pivot) tables and slicers for instance might be impossible and some other features of the workbook might also not be present. In addition it is not guaranteed that a clone will look identical to the original worksheet if relative theme colors are used. As always, be careful if you use this feature and test that it works, before you start cloning production worksheets.
+Sometimes it is not enough to copy a cell range; you need to copy entire worksheets. This can be done using `wb_clone_worksheet()`. You can clone a worksheet within a workbook or across workbooks, though the first option is simpler and might provide more features. Cloning worksheets that contain (pivot) tables and slicers, for instance, might be impossible, and some other features of the workbook might also not be present. In addition, it is not guaranteed that a clone will look identical to the original worksheet if relative theme colors are used. As always, be careful if you use this feature and test that it works before you start cloning production worksheets.
 
 ```{r}
 fl <- system.file("extdata", "oxlsx2_sheet.xlsx", package = "openxlsx2")

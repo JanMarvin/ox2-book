@@ -4,7 +4,7 @@
 
 ## Adding Comments
 
-Comments in Excel are useful for annotating cells with additional information. Using `openxlsx2`, we can create comments and we can even create, reply to, and close threads programmatically. Threads are a feature introduced in MS365 and replace the "comment", while legacy comments are now called "note". We use comment and thread (their names in the XML code), but each their own.
+Comments in Excel are useful for annotating cells with additional information. Using `openxlsx2`, we can create comments and we can even create, reply to, and close threads programmatically. Threads are a feature introduced in MS365 and replace the "comment", while legacy comments are now called "notes". We use comment and thread (their names in the XML code), but to each their own.
 
 ### Creating a Comment
 
@@ -30,9 +30,9 @@ wb$add_comment(
 )
 ```
 
-It is possible to style the comment, the manual page provides a few examples of this. `openxlsx2` provides additional niche features such as background images for comments.[^openxlsx2-things-with-shapes-1] For this we are going to remove this previous comment.
+It is possible to style the comment; the manual page provides a few examples. `openxlsx2` provides additional niche features such as background images for comments.[^openxlsx2-things-with-shapes-1] For this, we are going to remove the previous comment.
 
-[^openxlsx2-things-with-shapes-1]: Since there is no dialog option for this on MS365 for Mac, I was not even sure what the user requesting this feature, was even talking about.
+[^openxlsx2-things-with-shapes-1]: Since there is no dialog option for this on MS365 for Mac, I was not even sure what the user requesting this feature was talking about.
 
 ```{r}
 # eh what was it again?
@@ -65,13 +65,13 @@ knitr::include_graphics("../img/sh_comment2.png")
 
 ## Working with Threads
 
-In its foundation a comment is just some text in a quadratic shape. Usually it contains some author information, but this is entirely optional, it could also be just some fictional text or the authors name can be removed entirely. It is also quite complex to reply to a comment. For this, threads were invented. A thread is something similar to a chat or mail chain. It is created chronologically and it has a person attached to it. It is possible to answer to a thread and to close it. As in, the question was solved, but it is left for everyone to see.
+At its simplest, a comment is just some text in a rectangular shape. Usually, it contains some author information, but this is entirely optional: it could contain fictional text, or the author's name could be removed entirely. It is also quite complex to reply to a comment. For this, threads were invented. A thread is something similar to a chat or email thread. It is organized chronologically and has a person attached to it. It is possible to reply to a thread and to close it. For example, a resolved question can be left for everyone to see.
 
-In spreadsheet software that does not support threads, a comment is shown with the information content of the thread and a hint that the comment should not be altered.
+In spreadsheet software that does not support threads, a comment is shown containing the thread's content and a hint that the comment should not be altered.
 
 ### Persons, create one or become one
 
-To create a comment, you need to be a person assigned with the worksheet. Persons could be corporate accounts with specific Ids (you need to import a worksheet with such an id). Afterwards you can get the persons attached to the worksheet with `wb_get_person()`. While there is an id attached to the person, it is not different compared to an email username. It can be spoofed, and basically, if you select your id from the list of available names, please consider if your company finds it as hilarious as you do, if you decide to create, open or answer threads as someone else.
+To create a comment, you need to be a person associated with the worksheet. Persons could be corporate accounts with specific IDs (you need to import a worksheet with such an ID). Afterward, you can get the persons attached to the worksheet with `wb_get_person()`. While there is an ID attached to the person, it is similar to an email username. It can be spoofed, and basically, if you select your ID from the list of available names, please consider if your company finds it as hilarious as you do, if you decide to create, open or answer threads as someone else.
 
 For now, we will create two persons.
 
@@ -82,7 +82,7 @@ wb$add_person(name = "somebody")
 wb$add_person(name = "you")
 ```
 
-Now we want to create a thread as `"you"`. The id `pid` itself is rather uninteresting, it is a guid, similar to many others used in `openxlsx2`.
+Now we want to create a thread as `"you"`. The ID `pid` itself is rather uninteresting: it is a GUID, similar to many others used in `openxlsx2`.
 
 ```{r}
 pid <- wb$get_person(name = "you")$id
@@ -109,7 +109,7 @@ Besides comments and notes, `openxlsx2` allows for the addition of shapes, such 
 
 ### Adding a Rectangle Shape
 
-If you are wondering why the section about comment and threads is in the same section as shapes, after all comments are something like a rectangular shape with a text.
+Comments and threads are discussed alongside shapes because a comment is essentially a rectangular shape containing text.
 
 ```{r}
 rect <- create_shape(
@@ -129,7 +129,7 @@ wb <- wb_workbook()$add_worksheet()$
 knitr::include_graphics("../img/sh_shape.png")
 ```
 
-As seen it is possible to assign `fmt_txt()` strings to shape objects. And given some trial and error it is even possible to create complex images with `create_shape()` objects.
+As shown, it is possible to assign `fmt_txt()` strings to shape objects. And with some trial and error, it is even possible to create complex images with `create_shape()` objects.
 
 ```{r}
 ## heart

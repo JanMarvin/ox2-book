@@ -11,13 +11,13 @@ knitr::opts_chunk$set(
 )
 ```
 
-Welcome to the basic manual to `openxlsx2`. In this manual you will learn how to use `openxlsx2` to import data from xlsx-files to R as well as how to export data from R to xlsx, and how to import and modify these openxml workbooks in R. This package is based on the work of many contributors to `openxlsx`. It was mostly rewritten using `pugixml` and `R6` making use of modern technology, providing a fresh and easy to use R package.
+Welcome to the basic manual for `openxlsx2`. In this manual, you will learn how to use `openxlsx2` to import data from xlsx files to R as well as how to export data from R to xlsx, and how to import and modify these openxml workbooks in R. This package is based on the work of many contributors to `openxlsx`. It was mostly rewritten using `pugixml` and `R6`, making use of modern technology, providing a fresh and easy-to-use R package.
 
-Over the years many people have worked on the tricky task to handle xls and xlsx files. Notably `openxlsx`, but there are countless other R-packages as well as third party libraries or calculation software capable of handling such files. Please feel free to use and test your files with other software and or let us know about your experience. Open an issue on github or write us a mail.
+Over the years, many people have worked on the tricky task of handling xls and xlsx files. These include the contributors to `openxlsx`, as well as those working on countless other R packages, third-party libraries, and spreadsheet applications capable of handling such files. Please feel free to use and test your files with other software and let us know about your experience. Open an issue on GitHub or email us.
 
 ## First steps
 
-First let's assume that you have a working installation of `openxlsx2` otherwise run the lines below to install the latest CRAN release:
+First, let's assume that you have a working installation of `openxlsx2`. Otherwise, run the lines below to install the latest CRAN release:
 
 ```{r, eval = FALSE}
 install.packages("openxlsx2")
@@ -31,17 +31,17 @@ library(openxlsx2)
 
 ## Handling workbooks
 
-The foundation of `openxlsx2` is a workbook object. You can think of this object as a workbook loaded in a spreadsheet software. We import the entire thing. Every sheet, every chart, image, column, formula style, conditional formatting, pivot table and whatever else a spreadsheet file is allowed to carry. Therefore if you have a file that you want to work with, you can load it with:
+The foundation of `openxlsx2` is a workbook object. You can think of this object as a workbook loaded in spreadsheet software. We import the entire thing. This includes every sheet, chart, image, column, formula, style, conditional formatting rule, pivot table, and whatever else a spreadsheet file is allowed to carry. Therefore, if you have a file that you want to work with, you can load it with:
 
 ```{r, eval = FALSE}
 wb <- wb_load("your_file.xlsx")
 ```
 
-We usually name workbook objects `wb` in our documentation, but this is no obligation, you can name your workbook object whatever you like to call them.
+We usually name workbook objects `wb` in our documentation, but this is not required: you can name your workbook object whatever you like.
 
-If you do not have a workbook yet, it is possible to create one. In the next line we will use three wrapper functions `wb_workbook()`, `wb_add_worksheet()`, and `wb_add_data()`. The wrapper functions are piped together using `R`'s native pipe operator `|>`, but similarly you can use the classic `magrittr` pipe operator `%>%`. [^openxlsx2_basic_manual-1] We assume that you have a dataset `your_data`, either a vector, a matrix or a data frame and want to write this in a worksheet:
+If you do not have a workbook yet, it is possible to create one. In the next line, we will use three wrapper functions: `wb_workbook()`, `wb_add_worksheet()`, and `wb_add_data()`. The wrapper functions are piped together using `R`'s native pipe operator `|>`, but similarly you can use the classic `magrittr` pipe operator `%>%`. [^openxlsx2_basic_manual-1] We assume that you have a dataset `your_data` (a vector, a matrix, or a data frame) and want to write it to a worksheet:
 
-[^openxlsx2_basic_manual-1]: Basically a pipe operator allows to write code from left to right. Without pipes the code would look like this:
+[^openxlsx2_basic_manual-1]: Basically, a pipe operator allows you to write code from left to right. Without pipes the code would look like this:
 
     ```{r, eval = FALSE}
     wb <- wb_add_data(wb_add_worksheet(wb_workbook()), x = your_data)
@@ -51,9 +51,9 @@ If you do not have a workbook yet, it is possible to create one. In the next lin
 wb <- wb_workbook() |> wb_add_worksheet() |> wb_add_data(x = your_data)
 ```
 
-Okay, now you have a workbook object, but what have we actually done? Let's work along the pipe syntax: (1) first we have created the workbook object `wb_worbkook()`, (2) next we have assigned it a worksheet `wb_add_worksheet()`, and (3) we have written data onto the worksheet.
+Okay, now you have a workbook object, but what have we actually done? Let's work along the pipe syntax: (1) first we have created the workbook object `wb_workbook()`, (2) next we have assigned it a worksheet `wb_add_worksheet()`, and (3) we have written data onto the worksheet.
 
-Let's try this with actual data. We use the `mtcars` dataset. In the code we switch the fictional `your_data` with `mtcars`:
+Let's try this with actual data. We use the `mtcars` dataset. In the code we replace the fictional `your_data` with `mtcars`:
 
 ```{r}
 wb <- wb_workbook() |> wb_add_worksheet() |> wb_add_data(x = mtcars)
@@ -65,7 +65,7 @@ Let's see what the output looks like:
 wb
 ```
 
-The output looks a little cryptic, it simply tells the name of the worksheet: `wb_add_worksheet()` created a default worksheet name `"Sheet 1"`. In the code above you can see that we do not use `sheet` to tell `wb_add_data()` where it should write the data. This is because internally we use a waiver `current_sheet()` so that we do not have to write `sheet = "Sheet 1"` whenever we work on the same worksheet. Basically the current sheet is updated whenever a new worksheet is added to the workbook.
+The output looks a little cryptic: it simply shows the name of the worksheet: `wb_add_worksheet()` created a default worksheet name `"Sheet 1"`. In the code above you can see that we do not use `sheet` to tell `wb_add_data()` where it should write the data. This is because internally we use a waiver `current_sheet()` so that we do not have to write `sheet = "Sheet 1"` whenever we work on the same worksheet. Basically the current sheet is updated whenever a new worksheet is added to the workbook.
 
 ```{r}
 wb <- wb_workbook() |>
@@ -80,13 +80,13 @@ This will create two sheets `"Sheet 1"` and `"Sheet 2"` and the data will be wri
 wb
 ```
 
-So how can we access the data on the sheet? Either with `wb_to_df()` our internal handler to read from workbooks (this is the underlying function for `wb_read()` and `read_xlsx()` which are mere aliases for `wb_to_df()`). So lets have a look at the top of the output:
+So how can we access the data on the sheet? We can use `wb_to_df()`, our internal handler for reading from workbooks (the underlying function for `wb_read()` and `read_xlsx()`). So let's have a look at the top of the output:
 
 ```{r}
 wb |> wb_to_df() |> head()
 ```
 
-Ah! The output is on the second sheet. We need either `sheet = 2` or `sheet = "Sheet 2"`. We go with the second variant, because the sheet index position and their name might differ.
+Ah! The output is on the second sheet. We need either `sheet = 2` or `sheet = "Sheet 2"`. We go with the second variant, because the sheet index and its name might differ.
 
 ```{r}
 wb |> wb_to_df(sheet = "Sheet 2") |> head()
@@ -98,13 +98,13 @@ This looks like the head of the `mtcars` dataset. So we have successfully read f
 wb |> wb_save(file = "my_first_worksheet.xlsx")
 ```
 
-Alternatively you can directly open it in a spreadsheet software (if you have one installed):
+Alternatively you can directly open it in spreadsheet software (if you have spreadsheet software installed):
 
 ```{r, eval = FALSE}
 wb |> wb_open()
 ```
 
-Once again, lets try this with the `USPersonalExpenditure` dataset:
+Once again, let's try this with the `USPersonalExpenditure` dataset:
 
 ```{r, eval = FALSE}
 wb <- wb_workbook()
@@ -124,7 +124,7 @@ Dang! What did we do? We've added a worksheet, but wait, did we? No, you have to
 wb |> wb_get_sheet_names()
 ```
 
-Once we assign a sheet, this changes, and the data was correctly written:
+Once we assign a sheet, this changes, and the data is correctly written:
 
 ```{r}
 wb <- wb_workbook()
@@ -134,14 +134,14 @@ wb_get_sheet_names(wb)
 wb_to_df(wb)
 ```
 
-Now you're probably thinking, I don't want to assign the workbook object all the time and all the `wb_` functions are a little tedious to type. There is an alternative for you and it is called chaining. Since the workbook is a `R6` object internally, you can make use of chains. Basically every function that starts with `wb_` should have a underlying function of the same name without the prefix. So our data writing example from above can be written as:
+Now you're probably thinking, I don't want to assign the workbook object all the time and all the `wb_` functions are a little tedious to type. There is an alternative for you and it is called chaining. Since the workbook is an `R6` object internally, you can make use of chains. Basically, every function that starts with `wb_` should have an underlying function of the same name without the prefix. So our data writing example from above can be written as:
 
 ```{r}
 wb <- wb_workbook()$add_worksheet("USexp")$add_data(x = USPersonalExpenditure)
 wb$to_df()
 ```
 
-Whether you use wrapper functions or chain functions is up to you and personal preference. There is just one thing to remember, the documentation is exclusively written for the wrapper function. So if you want to know the arguments for the `wb$add_data()` part, you have to lookup the wrapper functions man page `?wb_add_data`.
+Whether you use wrapper functions or chain functions is up to you and personal preference. There is just one thing to remember: the documentation is exclusively written for the wrapper function. So if you want to know the arguments for the `wb$add_data()` part, you have to look up the wrapper function's help page `?wb_add_data`.
 
 ## Importing as workbook
 
@@ -156,15 +156,15 @@ file <- system.file("extdata", "openxlsx2_example.xlsx", package = "openxlsx2")
 wb <- wb_load(file = file)
 ```
 
-The additional options `wb_load()` provides are for internal use: `sheet` loads only a selected sheet from the workbook and `data_only` reads only the data parts from a workbook and ignores any additional graphics or pivot tables. Both functions create workbook objects that can only be used to read data, and we do not recommend end users to use them. Especially not if they intend to re-export the workbook afterwards.
+The additional options `wb_load()` provides are for internal use: `sheet` loads only a selected sheet from the workbook and `data_only` reads only the data parts from a workbook and ignores any additional graphics or pivot tables. Both options create workbook objects that can only be used to read data, and we do not recommend that end users use them, especially if they intend to re-export the workbook afterward.
 
-Once a workbook is imported, we provide several functions to interact with and modify it (the `wb_to_df()` function mentioned above works the same way for an imported workbook). It is possible to add new sheets and remove sheets, as well as to add or remove data. R-plots can be inserted and also the style of the workbook can be changed, new fonts, background colors and number formats. There is a wealth of options explained in the man pages and the additional style vignette (more vignettes to follow).
+Once a workbook is imported, we provide several functions to interact with and modify it (the `wb_to_df()` function mentioned above works the same way for an imported workbook). It is possible to add new sheets and remove sheets, as well as to add or remove data. R plots can be inserted, and the workbook's style can also be changed, including fonts, background colors, and number formats. There is a wealth of options explained in the man pages and the additional style vignette (more vignettes to follow).
 
 # Exporting data
 
 ## Exporting data frames or vectors
 
-If you want to export a data frame from R, you can use `write_xlsx()` which will create an xlsx file. This file can be tweaked further. See `?write_xlsx` to see all the options. (further explanation and examples will follow).
+If you want to export a data frame from R, you can use `write_xlsx()` which will create an xlsx file. This file can be tweaked further. See `?write_xlsx` to see all the options. (Further explanation and examples will follow.)
 
 ```{r, eval = FALSE}
 write_xlsx(x = mtcars, file = "mtcars.xlsx")
@@ -191,7 +191,7 @@ On Windows, it is also possible to use the open-source utility `7zip` if it is c
 
 ## `dims`/ `wb_dims()`
 
-In `openxlsx2` functions that interact with worksheet cells are using `dims` as argument and require the users to provide these. `dims` are cells or cell ranges in A1 notation. [^openxlsx2_basic_manual-2] [^openxlsx2_basic_manual-3] Since A1 notation is rather simple in the first few columns it might get confusing after the 26. Therefore we provide a wrapper to construct it:
+In `openxlsx2`, functions that interact with worksheet cells use `dims` as an argument and require users to provide it. `dims` are cells or cell ranges in A1 notation. [^openxlsx2_basic_manual-2] [^openxlsx2_basic_manual-3] Since A1 notation is rather simple in the first few columns it might get confusing after the 26th column. Therefore, we provide a wrapper to construct it:
 
 [^openxlsx2_basic_manual-2]: The single argument `dims` hereby replaces the mix of `col`/`row`, `cols`/`rows` and `xy` used in `openxlsx`.
 
