@@ -1,31 +1,13 @@
 # The `openxlsx2` book
 
-This is an approach to bundle and extend the [`openxlsx2`](https://github.com/JanMarvin/openxlsx2) vignettes and examples. This is a work in progress. If you encounter any issues, please head over to `openxlsx2` and file an issue there.
+A book about reading, writing and modifying xlsx files with [`openxlsx2`](https://github.com/JanMarvin/openxlsx2). It started as a more flexible home for our vignettes and, despite my best intentions not to write another book, turned into one.
 
-This book contains
+Read it [online](https://janmarvin.github.io/ox2-book/) or as a [PDF](https://janmarvin.github.io/ox2-book/The-%60openxlsx2%60-book.pdf).
 
--   Introduction: covering use cases and the rich history of xls(x) packages
--   Basics: the basic manual
--   Reading: how to read data frames from worksheets
--   Of strings and numbers: working with various data types in the package
--   Styling of worksheets: how to modify the look and feel of workbooks
--   Charts: how to add charts, covering various packages to add image files, SVG files or native charts
--   Spreadsheet formulas: covering various examples regarding formulas
--   Pivot tables: how to add, modify, and work with them
--   Data validation: how to add this to the spreadsheet
--   Form control: a basic example of how to add bullet points and check boxes
--   Cloning and copying: how to copy cells or spreadsheets
--   Working with comments, threads and shapes in general
--   Upgrade from openxlsx: how to upgrade from the predecessor
--   Extending openxlsx2: packages that extend what is possible with openxlsx2
+To build it locally, you need R, Quarto and the packages listed in `DESCRIPTION`:
 
-To be added
+```sh
+quarto render
+```
 
--   New features:
-    -   Themes: add an example covering workbook themes
-    -   Pivot tables: add an example covering pivot table formulas
-    -   Custom formulas
--   Nice to have
-    -   Freezing
-    -   Various options
-    -   Hidden gems from discussions
+Found something that is wrong, outdated or missing? Please open an issue in the [`openxlsx2` issue tracker](https://github.com/JanMarvin/openxlsx2/issues). Questions are welcome on the [discussion board](https://github.com/JanMarvin/openxlsx2/discussions/categories/q-a).
