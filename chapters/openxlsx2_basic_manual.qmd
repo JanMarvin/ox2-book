@@ -253,3 +253,72 @@ wb <- wb_workbook()$
     color = wb_color("cyan2")
   )
 ```
+
+## Preparing a worksheet for the screen and the printer
+
+Suppose we want to share `mtcars` with someone who will compare cars on screen and print the results. We will put the model names in column A and leave room for a title above the column headings.
+
+```{r}
+models <- data.frame(
+  model = rownames(mtcars),
+  mtcars[c("mpg", "cyl", "disp", "hp")]
+)
+wb <- wb_workbook() |>
+  wb_add_worksheet("Cars") |>
+  wb_add_data(x = "Motor Trend car data", dims = "A1") |>
+  wb_merge_cells(dims = "A1:E1") |>
+  wb_add_data(x = models, dims = "A2", with_filter = TRUE) |>
+  wb_set_col_widths(cols = 1, widths = 24)
+```
+
+The title goes in the upper left cell of the merged range. Keeping it outside the data gives us a separate filter button for each column in row 2.
+
+### Keep the headings and model names in view
+
+The first cell that should scroll in both directions is `B3`. Freezing the pane there keeps rows 1 and 2 and column A visible.
+
+We can also group columns C through E. By default, the last column of the group stays visible. Collapsing this group hides the cylinder count and displacement, leaving fuel economy and horsepower side by side.
+
+```{r}
+wb <- wb |>
+  wb_freeze_pane(first_active_row = 3, first_active_col = 2) |>
+  wb_group_cols(cols = 3:5)
+```
+
+### Link to the source and name the data
+
+We can give the source link a short label by writing the text first and then adding a hyperlink to the same cell. The named region includes the column headings and the 32 observations. It leaves out both the title and the source link.
+
+```{r}
+wb <- wb |>
+  wb_add_data(x = "About mtcars", dims = "A36") |>
+  wb_add_hyperlink(
+    dims = "A36",
+    target = "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"
+  ) |>
+  wb_add_named_region(dims = "A2:E34", name = "CarData")
+```
+
+### Set up the printed pages
+
+Freezing panes affects the screen. To repeat the column headings on paper, set `print_title_rows` to 2. The three positions in a header or footer are left, center and right. We use `NA` to leave a position empty.
+
+```{r}
+wb <- wb |>
+  wb_set_page_setup(orientation = "landscape", print_title_rows = 2) |>
+  wb_set_header_footer(
+    header = c(NA, "Motor Trend car data", NA),
+    footer = c(NA, NA, "Page &[Page] of &[Pages]")
+  ) |>
+  wb_add_page_break(row = 18)
+```
+
+To check what a reader can import, save the workbook and read back the data by name.
+
+```{r}
+path <- temp_xlsx()
+wb_save(wb, file = path)
+head(wb_to_df(path, named_region = "CarData"))
+```
+
+The first row of the result should contain the Mazda RX4. To see the manual page break and page numbers, open the file at `path` in your spreadsheet application and check the print preview.
